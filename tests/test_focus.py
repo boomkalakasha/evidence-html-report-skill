@@ -36,7 +36,7 @@ class Document(HTMLParser):
 
 def focused():
     data = sample()
-    del data['readingMode']
+    data['readingMode'] = 'focus'
     data['findings'] = []
     data['responsibilities'] = []
     data['verdict']['summary'] = '源码有入口。[[证据一]]'

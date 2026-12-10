@@ -86,23 +86,27 @@ def unknown_fields(data):
     def check(value, allowed, where):
         for key in value.keys() - allowed:
             warnings.append(where + "." + key + "：未识别字段，不保证显示在正文")
-    check(data, {"schemaVersion", "defaultView", "readingMode", "title", "generatedAt", "subtitle", "audience", "scope", "reportType", "verdict", "findings", "evidence", "metrics", "sections", "responsibilities", "modules", "appendices", "sources", "glossary", "evidenceLayers", "statusLabels", "factLabels", "requiredTerms", "components", "graphs", "scenarios", "diagrams", "highlights"}, "报告")
+    check(data, {"schemaVersion", "defaultView", "readingMode", "theme", "badge", "details", "title", "generatedAt", "subtitle", "audience", "scope", "reportType", "verdict", "findings", "evidence", "metrics", "sections", "responsibilities", "modules", "appendices", "sources", "glossary", "evidenceLayers", "statusLabels", "factLabels", "requiredTerms", "components", "graphs", "scenarios", "diagrams", "highlights"}, "报告")
+    for i, item in enumerate(data.get("metrics", [])):
+        check(item, {"label", "value", "note", "tone", "target", "detailId"}, f"metrics[{i}]")
     for i, item in enumerate(data.get('highlights', [])):
         check(item, {'label','value','target'}, f'highlights[{i}]')
     check(data['verdict'], {'label', 'summary', 'text', 'impact', 'next', 'blocker', 'diagramId', 'topics', 'progress'} | rich, 'verdict')
     for i, item in enumerate(data['verdict'].get('progress', [])):
         check(item, {'title','status','summary','evidence'}, f'verdict.progress[{i}]')
-    common = {"id", "title", "subtitle", "navTitle", "summary", "kind", "outcome", "foldLabel", "collapsed", "open", "detailOnly", "folds"} | rich
-    fields = {"cards": {"items"}, "checklist": {"items"}, "comparison": {"items"}, "table": {"columns", "rows"}, "flow": {"steps"}, "figure": {"figure"}, "graph": {"graphId"}, "explorer": {"scenarioIds"}, "diagram": {"diagramId"}}
+    common = {"id", "title", "subtitle", "navTitle", "summary", "text", "kind", "outcome", "foldLabel", "collapsed", "open", "detailOnly", "folds", "badge", "columns", "filters", "callout", "blocks"} | rich
+    fields = {"cards": {"items"}, "checklist": {"items"}, "comparison": {"items"}, "table": {"columns", "rows"}, "flow": {"steps"}, "figure": {"figure"}, "graph": {"graphId"}, "explorer": {"scenarioIds"}, "diagram": {"diagramId"}, "matrix": {"columns", "groups", "legend"}, "callout": {"body", "tone", "copyable", "copyLabel"}, "capsules": {"pills"}}
     def section(value, path):
         check(value, common | fields.get(value.get("kind", "cards"), set()), path)
         if isinstance(value.get('figure'), dict):
             check(value['figure'], {'src', 'alt', 'caption', 'evidence'}, path+'.figure')
         for i, item in enumerate(value.get('items', [])):
             if isinstance(item, dict):
-                check(item, {'title', 'name', 'group', 'body', 'summary', 'mission', 'gap', 'status', 'owner', 'priority', 'meta', 'scope', 'dependency', 'acceptance', 'outcome', 'category', 'modules'} | rich, f'{path}.items[{i}]')
+                check(item, {'title', 'name', 'group', 'body', 'summary', 'mission', 'gap', 'status', 'owner', 'priority', 'meta', 'scope', 'dependency', 'acceptance', 'outcome', 'category', 'modules', 'tone', 'badge', 'detailId', 'target', 'pills', 'filterTag'} | rich, f'{path}.items[{i}]')
         for i, step in enumerate(value.get('steps', [])):
             check(step, {'title','body','edge'} | rich, f'{path}.steps[{i}]')
+        for i, sub in enumerate(value.get("blocks", [])):
+            section(sub, f"{path}.blocks[{i}]")
         for i, fold in enumerate(value.get("folds", [])):
             section(fold, f"{path}.folds[{i}]")
     for i, value in enumerate(data.get("sections", [])):
@@ -162,7 +166,7 @@ def graph_html(r, graph_id):
         planned = edge.get("state", "current") != "current"
         dash = ' stroke-dasharray="7 5"' if planned else ''
         label_y = y - 14 if y == ty else (y1+y2)/2
-        svg += f'<path d="M{x1} {y1}L{x2} {y2}" stroke="#64748b" fill="none" stroke-width="2"{dash} marker-end="url(#{marker})"/><text x="{(x1+x2)/2}" y="{label_y}" text-anchor="middle" font-size="14" fill="#334155" style="paint-order:stroke;stroke:white;stroke-width:5px">{esc(edge["label"])}</text>'
+        svg += f'<path class="legacy-graph-edge" d="M{x1} {y1}L{x2} {y2}" stroke="#64748b" fill="none" stroke-width="2"{dash} marker-end="url(#{marker})"/><text class="legacy-graph-edge-label" x="{(x1+x2)/2}" y="{label_y}" text-anchor="middle" font-size="14" fill="#334155" style="paint-order:stroke;stroke:white;stroke-width:5px">{esc(edge["label"])}</text>'
         a = next(n for n in nodes if n['id'] == edge['from']); b = next(n for n in nodes if n['id'] == edge['to'])
         state = {"planned": "（未来方案）", "unverified": "（待验证）"}.get(edge.get("state"), "")
         relations.append(r.text(components[a['component']]['title'] + ' → ' + components[b['component']]['title'] + '：' + edge['label'] + state) + r.refs(edge.get('evidence', [])))
@@ -170,10 +174,10 @@ def graph_html(r, graph_id):
     for node in nodes:
         c = components[node["component"]]; x, y = positions[node["id"]]
         label = c['title']; chunks = [label[i:i+15] for i in range(0, len(label), 15)]
-        svg += f'<g data-component="{esc(c["id"])}" data-node="{esc(node["id"])}" role="button" tabindex="0" aria-label="查看{esc(label)}职责"><rect x="{x}" y="{y}" width="240" height="120" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>'
+        svg += f'<g data-component="{esc(c["id"])}" data-node="{esc(node["id"])}" role="button" tabindex="0" aria-label="查看{esc(label)}职责"><rect class="legacy-graph-box" x="{x}" y="{y}" width="240" height="120" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>'
         for index, chunk in enumerate(chunks):
-            svg += f'<text x="{x+14}" y="{y+30+index*24}" font-size="19" fill="#0f172a">{esc(chunk)}</text>'
-        svg += f'<text x="{x+14}" y="{y+101}" font-size="13" fill="#64748b">点击查看职责与依据</text></g>'
+            svg += f'<text class="legacy-graph-title" x="{x+14}" y="{y+30+index*24}" font-size="19" fill="#0f172a">{esc(chunk)}</text>'
+        svg += f'<text class="legacy-graph-hint" x="{x+14}" y="{y+101}" font-size="13" fill="#64748b">点击查看职责与依据</text></g>'
         detail = r.card(c)
         if c.get("artifact"):
             detail += '<p><strong>引入形式：</strong>' + r.text(c['artifact']) + '</p>'

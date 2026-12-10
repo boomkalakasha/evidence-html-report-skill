@@ -2,7 +2,8 @@
 
 在既有内容模型上增加以下可选字段；旧输入仍可生成。没有图或模式差异时不要建立空注册表。
 
-- 默认 `readingMode: focus`，导航在主区切换，显示该章完整范围。`schemaVersion: 2` 保留为模型标识。
+- 默认 `readingMode: tabs`（横排多 Tab 渐进披露，见[内容模型](content-model.md)）；`focus`（左侧短目录）与 `continuous`（连续正文＋章节浮层）继续兼容，`schemaVersion: 2` 保留为模型标识。
+- 在暗色主题（`theme: "dark"` 或 `prefers-color-scheme: dark`）下，旧 `kind: "graph"` 与组件图的 SVG 元素通过 `.legacy-graph-box`、`.legacy-graph-title`、`.legacy-graph-hint` 与 `.legacy-graph-edge-label` 自动保持高对比度，且在 `tabs` 模式下可直接放入对应 Tab 的正文或折叠块。
 - `defaultView: brief | full` 仅作用于 `readingMode: continuous`。旧输入默认完整，schemaVersion 2 的 continuous 默认摘要。资料全部内嵌。
 - `sections[].detailOnly: true` 只在 continuous 的摘要视图收起详细主体。focus、章节浮层、无脚本和打印保留主体。
 - `components[]`：`{id,title,body,artifact?,owner?,scope?,acceptance?,evidence?}`。组件事实只维护一次，图节点与节点详情共享。

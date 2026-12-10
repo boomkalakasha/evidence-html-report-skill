@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>处理能力怎样并入现有服务</title><style>:root{--ink:#203147;--muted:#607086;--line:#dbe3ec;--paper:#fff;--accent:#245781;--drawer-width:760px}
+<html lang="zh-CN" data-theme="auto" data-theme-default="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>处理能力怎样并入现有服务</title><style>:root{--ink:#203147;--muted:#607086;--line:#dbe3ec;--paper:#fff;--accent:#245781;--drawer-width:760px}
 .term{color:inherit;text-decoration:underline dotted #548ebd 1.5px;text-underline-offset:4px;cursor:help}.definition{padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:160px}.definition blockquote{margin:8px 0;padding:12px 16px;border-left:3px solid #81a7c8;background:#f2f6fa;white-space:pre-wrap;overflow-wrap:anywhere}.term-popover{max-height:calc(100dvh - 24px);overflow:hidden;overflow-wrap:anywhere}.term-popover p{margin:6px 0}.term-popover blockquote{margin:8px 0;padding-left:10px;border-left:2px solid #95b4cd;white-space:pre-wrap}.term-popover small{display:block;color:#cadcea}dialog.term-dialog{width:min(680px,96vw);height:auto;max-height:86dvh;margin:auto;border-radius:12px}.term-dialog .drawer-body{max-height:calc(86dvh - 75px)}
 *{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:20px}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:var(--accent)}[hidden]{display:none!important}h1,h2,h3,p{overflow-wrap:anywhere}h2{font-size:23px;line-height:1.45;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}p{margin:8px 0 14px}small,.muted{color:var(--muted)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.term:focus-visible{outline:3px solid #6ea7cd;outline-offset:3px}
 .shell{max-width:1220px;padding:26px;margin:auto}.hero{padding:30px 34px;background:#17334e;color:#fff;border-radius:18px}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.3;margin:8px 0 14px}.hero p{max-width:960px;color:#d9e7f3}.report-type{font-size:14px;color:#b9d2e8}.meta{display:flex;flex-wrap:wrap;gap:8px}.meta span{font-size:13px;background:#ffffff14;padding:4px 10px;border-radius:7px;overflow-wrap:anywhere;max-width:100%}.verdict{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin:18px 0}.card,.section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.blocker{border:0}.card h2{font-size:18px}.verdict-label{font-size:24px;font-weight:700;margin:4px 0 10px}.section{margin:18px 0;scroll-margin-top:20px}.section-summary{color:var(--muted)}.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}.nav a{text-decoration:none;padding:6px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.metric strong{display:block;font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.item{border:1px solid var(--line);border-radius:10px;background:#fafcfe;padding:18px;min-width:0;overflow-wrap:anywhere}.item ul{margin:8px 0;padding-left:22px}.item-meta{font-size:14px}.checklist{counter-reset:check}.checklist .item{position:relative;padding-left:48px}.checklist .item:before{counter-increment:check;content:counter(check);position:absolute;left:16px;top:18px;font-weight:700;color:var(--accent)}
@@ -268,30 +268,998 @@ body[data-reading-mode=focus] .grid{gap:14px}body[data-reading-mode=focus] foote
 
 /* Three views share one model; only screen enhancement selects a single scene. */
 .change-diagram{margin:14px 0;padding:6px 0;border:0;background:transparent;min-width:0;break-inside:avoid-page}
-.change-diagram-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.change-diagram-header>strong{font-size:14px;color:#344054;font-weight:600}.diagram-change-key{font-size:11px;color:#667085;margin-left:auto}
-.diagram-state-controls{display:none;gap:2px;border:1px solid #d0d5dd;padding:3px;border-radius:8px;background:#f8fafc}.diagrams-ready .diagram-state-controls{display:inline-flex}
-.diagram-state-controls button{border:0;border-radius:4px;padding:3px 8px;background:transparent;color:#667085;font:inherit;font-size:12px;cursor:pointer}.diagram-state-controls button[aria-pressed=true]{background:#e8f0ff;color:#175cd3;font-weight:600}.diagram-state-controls button:focus-visible,.change-diagram-canvas:focus-visible{outline:2px solid #175cd3;outline-offset:3px}
-.change-diagram .diagram-note{margin:4px 0 0;font-size:12px;color:#667085}.diagram-scroll-hint{display:none;font-size:11px;color:#98a2b3;margin:4px 0 0}.diagram-has-overflow .diagram-scroll-hint{display:block}
-.diagram-scene{margin:12px 0 0;min-width:0}.diagram-scene h4{margin:8px 0;font-size:14px;color:#667085}.diagrams-ready .diagram-scene:not(.is-selected){display:none}.diagrams-ready .diagram-scene.is-selected h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.change-diagram-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.change-diagram-header>strong{font-size:14px;color:var(--diagram-ink,#344054);font-weight:600}.diagram-change-key{font-size:11px;color:var(--diagram-muted,#667085);margin-left:auto}
+.diagram-state-controls{display:none;gap:2px;border:1px solid var(--diagram-control-border,#d0d5dd);padding:3px;border-radius:8px;background:var(--diagram-control-bg,#f8fafc)}.diagrams-ready .diagram-state-controls{display:inline-flex}
+.diagram-state-controls button{border:0;border-radius:4px;padding:3px 8px;background:transparent;color:var(--diagram-muted,#667085);font:inherit;font-size:12px;cursor:pointer}.diagram-state-controls button[aria-pressed=true]{background:var(--diagram-active-bg,#e8f0ff);color:var(--diagram-active-fg,#175cd3);font-weight:600}.diagram-state-controls button:focus-visible,.change-diagram-canvas:focus-visible{outline:2px solid var(--diagram-active-fg,#175cd3);outline-offset:3px}
+.change-diagram .diagram-note{margin:4px 0 0;font-size:12px;color:var(--diagram-muted,#667085)}.diagram-scroll-hint{display:none;font-size:11px;color:var(--diagram-muted,#98a2b3);margin:4px 0 0}.diagram-has-overflow .diagram-scroll-hint{display:block}
+.diagram-scene{margin:12px 0 0;min-width:0}.diagram-scene h4{margin:8px 0;font-size:14px;color:var(--diagram-muted,#667085)}.diagrams-ready .diagram-scene:not(.is-selected){display:none}.diagrams-ready .diagram-scene.is-selected h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .change-diagram-canvas{width:100%;overflow:auto;overscroll-behavior-inline:contain;scrollbar-gutter:stable}.change-diagram-canvas>svg{display:block;width:100%;min-width:var(--diagram-width);height:auto;max-width:var(--diagram-width);margin:auto;font:13px "Segoe UI","Microsoft YaHei",sans-serif}
-.change-diagram-group rect{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1;stroke-dasharray:5 4}.change-diagram-group text{fill:#667085;font-size:12px}
-.change-diagram-node>rect,.change-diagram-node>polygon,.change-diagram-node>path,.change-diagram-node>ellipse{fill:#fff;stroke:#64748b;stroke-width:1.4}.change-diagram-node>text{fill:#344054}.change-diagram-node .store-top{fill:#f8fafc}
-.change-diagram-node.state-added>rect,.change-diagram-node.state-added>polygon,.change-diagram-node.state-added>path,.change-diagram-node.state-added>ellipse{fill:#f0fdf4;stroke:#15803d}.change-diagram-node.state-removed>rect,.change-diagram-node.state-removed>polygon,.change-diagram-node.state-removed>path,.change-diagram-node.state-removed>ellipse{fill:#fff5f4;stroke:#b42318;stroke-dasharray:6 3}.change-diagram-node.state-modified>rect,.change-diagram-node.state-modified>polygon,.change-diagram-node.state-modified>path,.change-diagram-node.state-modified>ellipse{fill:#fffbeb;stroke:#b45309;stroke-width:2}
-.node-change-badge rect{fill:#fff;stroke:currentColor;stroke-width:1}.node-change-badge text{font-size:11px;fill:currentColor}.state-added{color:#15803d}.state-removed{color:#b42318}.state-modified{color:#b45309}.state-unchanged{color:#64748b}
-.change-diagram-edge>path{fill:none;stroke:currentColor;stroke-width:1.5}.change-diagram-edge.edge-dashed>path{stroke-dasharray:5 4}.change-diagram-edge.state-removed>path{stroke-dasharray:6 3}.change-diagram-edge>text{font-size:12px;fill:currentColor}.change-diagram-edge .edge-label-bg{fill:#fff;stroke:none;opacity:.96}
-.change-diagram-legend{margin:4px 0 0;padding:0;border:0;font-size:11px;color:#98a2b3}.change-diagram-legend>summary{font-size:11px;font-weight:400;cursor:pointer;width:fit-content}.change-diagram-legend>div{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:7px;color:#667085}.change-diagram-legend span{display:inline-flex;align-items:center;gap:4px}.change-diagram-legend svg{fill:#fff;stroke:#64748b;stroke-width:1.2;flex:none}.change-diagram-legend .state-key{font-weight:600}.change-diagram-legend .legend-group{fill:#f8fafc;stroke-dasharray:3 2}
-.diagram-modifications{font-size:13px;color:#475467;margin:12px 0 0;padding-left:20px}.diagram-references{font-size:12px;color:#667085;margin-top:10px}.diagram-references>span{margin-right:5px}
+.change-diagram-group rect{fill:var(--diagram-group-bg,#f8fafc);stroke:var(--diagram-group-stroke,#cbd5e1);stroke-width:1;stroke-dasharray:5 4}.change-diagram-group text{fill:var(--diagram-muted,#667085);font-size:12px}
+.change-diagram-node>rect,.change-diagram-node>polygon,.change-diagram-node>path,.change-diagram-node>ellipse{fill:var(--diagram-node-bg,#fff);stroke:var(--diagram-node-stroke,#64748b);stroke-width:1.4}.change-diagram-node>text{fill:var(--diagram-ink,#344054)}.change-diagram-node .store-top{fill:var(--diagram-store-top,#f8fafc)}
+.change-diagram-node.is-interactive{cursor:pointer;transition:filter .15s ease}.change-diagram-node.is-interactive:hover{filter:brightness(1.06)}.change-diagram-node.is-interactive:focus-visible{outline:2px solid var(--diagram-active-fg,#175cd3);outline-offset:2px}
+.change-diagram-node.state-added>rect,.change-diagram-node.state-added>polygon,.change-diagram-node.state-added>path,.change-diagram-node.state-added>ellipse{fill:var(--diagram-added-bg,#f0fdf4);stroke:var(--diagram-added,#15803d)}.change-diagram-node.state-removed>rect,.change-diagram-node.state-removed>polygon,.change-diagram-node.state-removed>path,.change-diagram-node.state-removed>ellipse{fill:var(--diagram-removed-bg,#fff5f4);stroke:var(--diagram-removed,#b42318);stroke-dasharray:6 3}.change-diagram-node.state-modified>rect,.change-diagram-node.state-modified>polygon,.change-diagram-node.state-modified>path,.change-diagram-node.state-modified>ellipse{fill:var(--diagram-modified-bg,#fffbeb);stroke:var(--diagram-modified,#b45309);stroke-width:2}
+.node-change-badge rect{fill:var(--diagram-node-bg,#fff);stroke:currentColor;stroke-width:1}.node-change-badge text{font-size:11px;fill:currentColor}.state-added{color:var(--diagram-added,#15803d)}.state-removed{color:var(--diagram-removed,#b42318)}.state-modified{color:var(--diagram-modified,#b45309)}.state-unchanged{color:var(--diagram-unchanged,#64748b)}
+.diagram-marker.state-unchanged{fill:var(--diagram-unchanged,#64748b)}.diagram-marker.state-added{fill:var(--diagram-added,#15803d)}.diagram-marker.state-removed{fill:var(--diagram-removed,#b42318)}.diagram-marker.state-modified{fill:var(--diagram-modified,#b45309)}
+.change-diagram-edge>path{fill:none;stroke:currentColor;stroke-width:1.5}.change-diagram-edge.edge-dashed>path{stroke-dasharray:5 4}.change-diagram-edge.state-removed>path{stroke-dasharray:6 3}.change-diagram-edge>text{font-size:12px;fill:currentColor}.change-diagram-edge .edge-label-bg{fill:var(--diagram-label-bg,#fff);stroke:none;opacity:.96}
+.change-diagram-legend{margin:4px 0 0;padding:0;border:0;font-size:11px;color:var(--diagram-muted,#98a2b3)}.change-diagram-legend>summary{font-size:11px;font-weight:400;cursor:pointer;width:fit-content}.change-diagram-legend>div{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:7px;color:var(--diagram-muted,#667085)}.change-diagram-legend span{display:inline-flex;align-items:center;gap:4px}.change-diagram-legend svg{fill:var(--diagram-node-bg,#fff);stroke:var(--diagram-node-stroke,#64748b);stroke-width:1.2;flex:none}.change-diagram-legend .state-key{font-weight:600}.change-diagram-legend .legend-group{fill:var(--diagram-group-bg,#f8fafc);stroke-dasharray:3 2}
+.diagram-modifications{font-size:13px;color:var(--diagram-ink,#475467);margin:12px 0 0;padding-left:20px}.diagram-references{font-size:12px;color:var(--diagram-muted,#667085);margin-top:10px}.diagram-references>span{margin-right:5px}
 @media(max-width:520px){.change-diagram{padding:4px 0;margin:12px 0}.change-diagram-header{gap:6px}.change-diagram-header>strong{font-size:13px}.diagram-change-key{display:none}.diagram-state-controls{margin-left:auto}.diagram-state-controls button{padding:5px 8px}.change-diagram-legend>div{gap:5px 10px}.change-diagram-canvas{scrollbar-gutter:auto}}
-@media print{.change-diagram{border:1px solid #aaa;padding:10px;break-inside:auto;background:#fff}.change-diagram-header{break-after:avoid}.diagram-state-controls,.diagram-scroll-hint{display:none!important}.diagrams-ready .diagram-scene:not(.is-selected),.diagram-scene{display:block!important}.diagrams-ready .diagram-scene.is-selected h4{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.diagram-scene{break-inside:avoid-page}.change-diagram-canvas{overflow:visible}.change-diagram-canvas>svg{min-width:0;width:100%;height:auto}.change-diagram-legend{break-inside:avoid}.change-diagram-node,.change-diagram-edge,.change-diagram-legend{-webkit-print-color-adjust:exact;print-color-adjust:exact}.diagram-modifications{break-inside:avoid}}
+@media print{.change-diagram{border:1px solid #aaa;padding:10px;break-inside:auto;background:#fff;--diagram-node-bg:#fff;--diagram-ink:#111;--diagram-muted:#555;--diagram-label-bg:#fff;--diagram-group-bg:#f8fafc;--diagram-group-stroke:#cbd5e1;--diagram-node-stroke:#64748b;--diagram-unchanged:#64748b;--diagram-added:#15803d;--diagram-added-bg:#f0fdf4;--diagram-removed:#b42318;--diagram-removed-bg:#fff5f4;--diagram-modified:#b45309;--diagram-modified-bg:#fffbeb}.change-diagram-header{break-after:avoid}.diagram-state-controls,.diagram-scroll-hint{display:none!important}.diagrams-ready .diagram-scene:not(.is-selected),.diagram-scene{display:block!important}.diagrams-ready .diagram-scene.is-selected h4{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.diagram-scene{break-inside:avoid-page}.change-diagram-canvas{overflow:visible}.change-diagram-canvas>svg{min-width:0;width:100%;height:auto}.change-diagram-legend{break-inside:avoid}.change-diagram-node,.change-diagram-edge,.change-diagram-legend{-webkit-print-color-adjust:exact;print-color-adjust:exact}.diagram-modifications{break-inside:avoid}}
 @media print{.change-diagram-legend::details-content{content-visibility:visible;display:block}.change-diagram-legend>div{display:flex!important}.diagram-change-key{font-size:9pt}.change-diagram-legend{color:#555}.change-diagram{border:0;padding:4px 0}.change-diagram-canvas>svg{max-width:var(--diagram-width)}}
+
+/* 现代多 Tab 渐进披露体系、shadcn 卡片令牌与暗亮双主题 */
+:root, html[data-theme="light"] {
+  --m-bg: #fafafa;
+  --m-card: #ffffff;
+  --m-card-2: #f4f4f5;
+  --m-fg: #09090b;
+  --m-muted: #71717a;
+  --m-border: #e4e4e7;
+  --m-primary: #2563eb;
+  --m-primary-fg: #ffffff;
+  --m-primary-soft: #eff6ff;
+  --m-ok: #15803d;
+  --m-ok-soft: #ecfdf5;
+  --m-ok-border: #34d399;
+  --m-warn: #b45309;
+  --m-warn-soft: #fffbeb;
+  --m-warn-border: #f59e0b;
+  --m-danger: #dc2626;
+  --m-danger-soft: #fef2f2;
+  --m-danger-border: #f87171;
+  --m-carried-bg: #f1f5f9;
+  --m-carried-border: #cbd5e1;
+  --m-planned-fg: #64748b;
+  --m-code-bg: #f4f4f5;
+  --m-popover-bg: #ffffff;
+  --m-shadow: 0 2px 10px rgba(9, 9, 11, 0.06);
+  --m-radius: 10px;
+}
+
+html[data-theme="dark"] {
+  --m-bg: #0b0c10;
+  --m-card: #14161d;
+  --m-card-2: #1b1e28;
+  --m-fg: #f4f5f7;
+  --m-muted: #9aa3b2;
+  --m-border: #2a2f3d;
+  --m-primary: #3b82f6;
+  --m-primary-fg: #ffffff;
+  --m-primary-soft: rgba(59, 130, 246, 0.14);
+  --m-ok: #22c55e;
+  --m-ok-soft: rgba(34, 197, 94, 0.13);
+  --m-ok-border: rgba(34, 197, 94, 0.45);
+  --m-warn: #f59e0b;
+  --m-warn-soft: rgba(245, 158, 11, 0.13);
+  --m-warn-border: rgba(245, 158, 11, 0.48);
+  --m-danger: #ef4444;
+  --m-danger-soft: rgba(239, 68, 68, 0.14);
+  --m-danger-border: rgba(239, 68, 68, 0.45);
+  --m-carried-bg: rgba(148, 163, 184, 0.10);
+  --m-carried-border: rgba(148, 163, 184, 0.30);
+  --m-planned-fg: #8b95a7;
+  --m-code-bg: #202432;
+  --m-popover-bg: #1e2330;
+  --m-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --diagram-ink: #e2e8f0;
+  --diagram-muted: #9aa3b2;
+  --diagram-control-bg: #1b1e28;
+  --diagram-control-border: #2a2f3d;
+  --diagram-active-bg: rgba(59, 130, 246, 0.22);
+  --diagram-active-fg: #93c5fd;
+  --diagram-group-bg: rgba(59, 130, 246, 0.06);
+  --diagram-group-stroke: #334155;
+  --diagram-node-bg: #1b1e28;
+  --diagram-node-stroke: #64748b;
+  --diagram-store-top: #232838;
+  --diagram-label-bg: #14161d;
+  --diagram-unchanged: #94a3b8;
+  --diagram-added: #22c55e;
+  --diagram-added-bg: rgba(34, 197, 94, 0.14);
+  --diagram-removed: #f87171;
+  --diagram-removed-bg: rgba(239, 68, 68, 0.15);
+  --diagram-modified: #f59e0b;
+  --diagram-modified-bg: rgba(245, 158, 11, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --m-bg: #0b0c10;
+    --m-card: #14161d;
+    --m-card-2: #1b1e28;
+    --m-fg: #f4f5f7;
+    --m-muted: #9aa3b2;
+    --m-border: #2a2f3d;
+    --m-primary: #3b82f6;
+    --m-primary-fg: #ffffff;
+    --m-primary-soft: rgba(59, 130, 246, 0.14);
+    --m-ok: #22c55e;
+    --m-ok-soft: rgba(34, 197, 94, 0.13);
+    --m-ok-border: rgba(34, 197, 94, 0.45);
+    --m-warn: #f59e0b;
+    --m-warn-soft: rgba(245, 158, 11, 0.13);
+    --m-warn-border: rgba(245, 158, 11, 0.48);
+    --m-danger: #ef4444;
+    --m-danger-soft: rgba(239, 68, 68, 0.14);
+    --m-danger-border: rgba(239, 68, 68, 0.45);
+    --m-carried-bg: rgba(148, 163, 184, 0.10);
+    --m-carried-border: rgba(148, 163, 184, 0.30);
+    --m-planned-fg: #8b95a7;
+    --m-code-bg: #202432;
+    --m-popover-bg: #1e2330;
+    --m-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    --diagram-ink: #e2e8f0;
+    --diagram-muted: #9aa3b2;
+    --diagram-control-bg: #1b1e28;
+    --diagram-control-border: #2a2f3d;
+    --diagram-active-bg: rgba(59, 130, 246, 0.22);
+    --diagram-active-fg: #93c5fd;
+    --diagram-group-bg: rgba(59, 130, 246, 0.06);
+    --diagram-group-stroke: #334155;
+    --diagram-node-bg: #1b1e28;
+    --diagram-node-stroke: #64748b;
+    --diagram-store-top: #232838;
+    --diagram-label-bg: #14161d;
+    --diagram-unchanged: #94a3b8;
+    --diagram-added: #22c55e;
+    --diagram-added-bg: rgba(34, 197, 94, 0.14);
+    --diagram-removed: #f87171;
+    --diagram-removed-bg: rgba(239, 68, 68, 0.15);
+    --diagram-modified: #f59e0b;
+    --diagram-modified-bg: rgba(245, 158, 11, 0.14);
+  }
+}
+
+/* ===== 默认多 Tab 现代阅读外壳 ===== */
+body[data-reading-mode="tabs"] {
+  --sidebar-width: 0px;
+  --ink: var(--m-fg);
+  --muted: var(--m-muted);
+  --line: var(--m-border);
+  --paper: var(--m-card);
+  --accent: var(--m-primary);
+  background: var(--m-bg);
+  color: var(--m-fg);
+  font: 14px/1.6 "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-reading-mode="tabs"] a { color: var(--m-primary); }
+body[data-reading-mode="tabs"] button:focus-visible,
+body[data-reading-mode="tabs"] a:focus-visible,
+body[data-reading-mode="tabs"] summary:focus-visible {
+  outline: 2px solid var(--m-primary);
+  outline-offset: 2px;
+}
+
+.modern-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow);
+}
+.topbar-brand { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 320px; }
+.topbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.topbar-row h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.topbar-sub { font-size: 12.5px; color: var(--m-muted); overflow-wrap: anywhere; }
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.btn {
+  border: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  color: var(--m-fg);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.btn:hover { border-color: var(--m-primary); transform: translateY(-1px); }
+.hint-kbd { font-size: 11.5px; color: var(--m-muted); }
+
+/* 顶部 KPI 决策卡带 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--m-card);
+  color: var(--m-fg);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  padding: 14px 16px;
+  min-width: 0;
+  text-decoration: none;
+  box-shadow: var(--m-shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.kpi-card.is-interactive:hover { transform: translateY(-1px); border-color: var(--m-primary); text-decoration: none; }
+.kpi-label { font-size: 11.5px; color: var(--m-muted); }
+.kpi-val { font-size: 20px; font-weight: 800; color: var(--m-primary); line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.kpi-card.tone-ok .kpi-val { color: var(--m-ok); }
+.kpi-card.tone-warn .kpi-val { color: var(--m-warn); }
+.kpi-card.tone-danger .kpi-val { color: var(--m-danger); }
+.kpi-card.tone-muted .kpi-val { color: var(--m-fg); }
+.kpi-note { font-size: 11.5px; color: var(--m-muted); margin-top: 2px; overflow-wrap: anywhere; }
+
+/* 横排药丸多 Tab 切换条 */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--m-border);
+  background: var(--m-card);
+  color: var(--m-muted);
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+.tab-num { font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.tab:hover { color: var(--m-fg); border-color: var(--m-primary); }
+.tab[aria-selected="true"] {
+  background: var(--m-primary);
+  color: var(--m-primary-fg);
+  border-color: var(--m-primary);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.25);
+}
+.tab[aria-selected="true"] .tab-num { opacity: 0.92; }
+
+.noscript-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+}
+.noscript-nav a { font-size: 12.5px; font-weight: 600; }
+
+.tab-panels { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+.tabs-ready body[data-reading-mode="tabs"] .tab-panel[hidden] { display: none; }
+
+body[data-reading-mode="tabs"] .section.tab-panel {
+  background: var(--m-card);
+  color: var(--m-fg);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  padding: 18px;
+  margin: 0;
+  box-shadow: var(--m-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+body[data-reading-mode="tabs"] .section.tab-panel.tab-anim { animation: modernFadeIn 0.16s ease; }
+@keyframes modernFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--m-border);
+}
+.panel-title-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+body[data-reading-mode="tabs"] .panel-title-wrap h2 { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 700; }
+body[data-reading-mode="tabs"] .outline-number { font-size: 0.78em; color: var(--m-muted); margin-right: 6px; font-weight: 600; }
+body[data-reading-mode="tabs"] .section-subtitle { margin: 0; font-size: 12.5px; color: var(--m-muted); }
+.panel-head-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--m-primary-soft);
+  color: var(--m-primary);
+  border: 1px solid var(--m-border);
+  white-space: nowrap;
+}
+.pill-badge.tone-ok { background: var(--m-ok-soft); color: var(--m-ok); border-color: var(--m-ok-border); }
+.pill-badge.tone-warn { background: var(--m-warn-soft); color: var(--m-warn); border-color: var(--m-warn-border); }
+.pill-badge.tone-danger { background: var(--m-danger-soft); color: var(--m-danger); border-color: var(--m-danger-border); }
+.pill-badge.tone-muted { background: var(--m-card-2); color: var(--m-muted); }
+
+/* 筛选胶囊条 */
+.sub-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.sub-btn {
+  border: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  color: var(--m-muted);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sub-btn:hover { color: var(--m-fg); border-color: var(--m-primary); }
+.sub-btn.active, .sub-btn[aria-pressed="true"] {
+  background: var(--m-primary-soft);
+  color: var(--m-primary);
+  border-color: var(--m-primary);
+}
+
+body[data-reading-mode="tabs"] .section-summary { margin: 0; font-size: 14px; color: var(--m-muted); }
+body[data-reading-mode="tabs"] .section-summary p { margin: 0; max-width: none; }
+body[data-reading-mode="tabs"] .section-content { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+body[data-reading-mode="tabs"] .verdict-label { font-size: 19px; line-height: 1.45; font-weight: 700; margin: 0; color: var(--m-fg); }
+body[data-reading-mode="tabs"] .overview > p:not(.verdict-label) { margin: 0; font-size: 14.5px; max-width: 82ch; }
+body[data-reading-mode="tabs"] .reader-answer { margin: 0; font-size: 13.5px; color: var(--m-fg); max-width: none; }
+body[data-reading-mode="tabs"] .reader-answer strong { color: var(--m-primary); }
+body[data-reading-mode="tabs"] .decision-limit {
+  margin: 0;
+  max-width: none;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--m-warn-border);
+  border-left: 3px solid var(--m-warn);
+  background: var(--m-warn-soft);
+  color: var(--m-fg);
+  font-size: 13px;
+}
+
+body[data-reading-mode="tabs"] .overview-topics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+body[data-reading-mode="tabs"] .overview-topics > li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--m-card-2);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+body[data-reading-mode="tabs"] .overview-topics > li > strong { font-size: 13px; }
+body[data-reading-mode="tabs"] .overview-topics > li > span { color: var(--m-muted); }
+
+body[data-reading-mode="tabs"] .overview-progress {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--m-card-2);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+}
+body[data-reading-mode="tabs"] .overview-progress h3 { font-size: 12px; color: var(--m-muted); margin: 0 0 8px; }
+body[data-reading-mode="tabs"] .overview-progress > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+body[data-reading-mode="tabs"] .overview-progress li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-size: 13px; }
+
+/* 卡片网格与子块 */
+body[data-reading-mode="tabs"] .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin-top: 0;
+}
+body[data-reading-mode="tabs"] .grid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-reading-mode="tabs"] .grid.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-reading-mode="tabs"] .grid.checklist { display: flex; flex-direction: column; gap: 10px; }
+
+body[data-reading-mode="tabs"] .item {
+  background: var(--m-card-2);
+  color: var(--m-fg);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body[data-reading-mode="tabs"] .checklist .item { padding: 14px 16px 14px 48px; margin: 0; border-bottom: 1px solid var(--m-border); }
+body[data-reading-mode="tabs"] .checklist .item:before { left: 12px; top: 14px; background: var(--m-primary-soft); color: var(--m-primary); }
+body[data-reading-mode="tabs"] .item.tone-primary { border-left: 3px solid var(--m-primary); }
+body[data-reading-mode="tabs"] .item.tone-ok { border-left: 3px solid var(--m-ok); }
+body[data-reading-mode="tabs"] .item.tone-warn { border-left: 3px solid var(--m-warn); }
+body[data-reading-mode="tabs"] .item.tone-danger { border-left: 3px solid var(--m-danger); }
+body[data-reading-mode="tabs"] .item.tone-muted { border-left: 3px solid var(--m-muted); }
+
+.item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+body[data-reading-mode="tabs"] .item h3 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--m-fg); }
+body[data-reading-mode="tabs"] .item p { margin: 0; font-size: 13px; max-width: none; }
+body[data-reading-mode="tabs"] .item ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+body[data-reading-mode="tabs"] .item li + li { margin-top: 0; }
+body[data-reading-mode="tabs"] .item-meta { font-size: 12.5px; color: var(--m-muted); }
+body[data-reading-mode="tabs"] .item-meta strong { color: var(--m-fg); }
+.item-actions { margin-top: auto; padding-top: 4px; }
+.item-detail-link { font-size: 12px; font-weight: 600; color: var(--m-primary); text-decoration: none; }
+.item-detail-link:hover { text-decoration: underline; }
+
+.subblock { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.subblock + .subblock { padding-top: 4px; }
+.subblock-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.subblock-head h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--m-fg); }
+.subblock-summary p { margin: 0; font-size: 13px; color: var(--m-muted); max-width: none; }
+
+/* 交互渐进披露胶囊（悬停气泡 + 点击抽屉） */
+.cap-list { display: flex; flex-direction: column; gap: 6px; }
+.cap-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.cap-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--m-border);
+  background: var(--m-card);
+  color: var(--m-fg);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body[data-reading-mode="tabs"] a.cap-pill,
+body[data-reading-mode="tabs"] button.cap-pill,
+a.cap-pill { color: var(--m-fg); text-decoration: none; }
+body[data-reading-mode="tabs"] a.cap-pill:hover,
+a.cap-pill:hover { text-decoration: none; }
+.cap-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--m-primary);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.16);
+}
+.cap-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 7px;
+  background: var(--m-muted);
+}
+.cap-pill.state-new { background: var(--m-ok-soft); border-color: var(--m-ok-border); }
+.cap-pill.state-new .dot { background: var(--m-ok); }
+.cap-pill.state-upgrade { background: var(--m-warn-soft); border-color: var(--m-warn-border); }
+.cap-pill.state-upgrade .dot { background: var(--m-warn); }
+body[data-reading-mode="tabs"] a.cap-pill.state-carried,
+.cap-pill.state-carried { background: var(--m-carried-bg); border-color: var(--m-carried-border); color: var(--m-muted); }
+.cap-pill.state-carried .dot { background: var(--m-muted); }
+body[data-reading-mode="tabs"] a.cap-pill.state-planned,
+.cap-pill.state-planned { background: transparent; border: 1px dashed var(--m-border); color: var(--m-planned-fg); font-weight: 500; }
+.cap-pill.state-planned .dot { background: transparent; border: 1.5px solid var(--m-planned-fg); }
+.cap-pill.state-core { background: var(--m-primary-soft); border-color: var(--m-primary); }
+.cap-pill.state-core .dot { background: var(--m-primary); }
+.cap-pill.state-danger { background: var(--m-danger-soft); border-color: var(--m-danger-border); }
+.cap-pill.state-danger .dot { background: var(--m-danger); }
+html[data-theme="light"] body[data-reading-mode="tabs"] a.cap-pill.state-new,
+html[data-theme="light"] body[data-reading-mode="tabs"] .cap-pill.state-new { color: #166534; }
+html[data-theme="light"] body[data-reading-mode="tabs"] a.cap-pill.state-upgrade,
+html[data-theme="light"] body[data-reading-mode="tabs"] .cap-pill.state-upgrade { color: #92400e; }
+html[data-theme="light"] body[data-reading-mode="tabs"] a.cap-pill.state-danger,
+html[data-theme="light"] body[data-reading-mode="tabs"] .cap-pill.state-danger { color: #991b1b; }
+.print-state { display: none; }
+
+/* 同源多列演进矩阵 */
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--m-card-2);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--m-muted);
+}
+.legend-items { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.legend-dot.state-new { background: var(--m-ok); }
+.legend-dot.state-upgrade { background: var(--m-warn); }
+.legend-dot.state-carried { background: var(--m-muted); }
+.legend-dot.state-planned { border: 1.5px solid var(--m-planned-fg); }
+.legend-dot.state-core { background: var(--m-primary); }
+.legend-dot.state-danger { background: var(--m-danger); }
+
+.matrix {
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+.matrix-head, .matrix-row {
+  display: grid;
+  grid-template-columns: 185px repeat(var(--matrix-cols, 3), minmax(0, 1fr));
+}
+.matrix-head {
+  background: var(--m-card-2);
+  border-bottom: 1px solid var(--m-border);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.matrix-cell-h {
+  padding: 10px 12px;
+  border-right: 1px solid var(--m-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.matrix-cell-h:last-child { border-right: 0; }
+.matrix-col-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--m-primary-soft);
+  color: var(--m-primary);
+  white-space: nowrap;
+}
+.matrix-row { border-bottom: 1px solid var(--m-border); background: var(--m-card); }
+.matrix-row:last-child { border-bottom: 0; }
+.matrix-group {
+  padding: 12px;
+  border-right: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.matrix-group strong { font-size: 13px; }
+.matrix-group span { font-size: 11.5px; color: var(--m-muted); }
+.matrix-col {
+  padding: 10px;
+  border-right: 1px solid var(--m-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.matrix-col:last-child { border-right: 0; }
+.col-mob-label { display: none; font-size: 11px; font-weight: 700; color: var(--m-muted); margin-bottom: 2px; }
+
+/* Callout 与可复制话术/命令卡 */
+.callout {
+  border-radius: var(--m-radius);
+  padding: 12px 15px;
+  border: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  color: var(--m-fg);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.callout.tone-info { background: var(--m-primary-soft); border-color: var(--m-primary); }
+.callout.tone-ok { background: var(--m-ok-soft); border-color: var(--m-ok-border); }
+.callout.tone-warn { background: var(--m-warn-soft); border-color: var(--m-warn-border); }
+.callout.tone-danger { background: var(--m-danger-soft); border-color: var(--m-danger-border); }
+.callout-body { flex: 1 1 240px; min-width: 0; }
+.callout-body p { margin: 0 0 6px; max-width: none; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-title { display: block; margin-bottom: 4px; font-size: 13px; }
+
+/* 平滑下拉 Fold 与现代主题下的旧组件适配 */
+body[data-reading-mode="tabs"] details.fold {
+  margin: 0;
+  background: var(--m-card-2);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius);
+  overflow: hidden;
+}
+body[data-reading-mode="tabs"] details.fold summary {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+body[data-reading-mode="tabs"] details.fold summary::after {
+  content: "▾ 展开细节";
+  font-size: 11.5px;
+  color: var(--m-muted);
+  font-weight: 600;
+  flex: none;
+}
+body[data-reading-mode="tabs"] details.fold[open] summary::after { content: "▴ 收起"; }
+body[data-reading-mode="tabs"] details.fold[open] > summary { margin-bottom: 0; border-bottom: 1px dashed var(--m-border); }
+body[data-reading-mode="tabs"] .fold-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body[data-reading-mode="tabs"] .inline-code {
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--m-code-bg);
+  color: var(--m-fg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--m-border);
+}
+body[data-reading-mode="tabs"] .text-emphasis { color: var(--m-primary); }
+body[data-reading-mode="tabs"] .text-highlight {
+  background: var(--m-warn-soft);
+  color: var(--m-fg);
+  border-bottom: 1px solid var(--m-warn-border);
+}
+body[data-reading-mode="tabs"] .evidence-ref { color: var(--m-muted); font-weight: 600; }
+body[data-reading-mode="tabs"] .evidence-ref:hover,
+body[data-reading-mode="tabs"] .evidence-ref:focus-visible { color: var(--m-primary); }
+body[data-reading-mode="tabs"] .section-sources { border-top: 1px solid var(--m-border); color: var(--m-muted); margin-top: 4px; padding-top: 10px; }
+body[data-reading-mode="tabs"] .section-sources h3,
+body[data-reading-mode="tabs"] .section-sources li::marker { color: var(--m-muted); }
+body[data-reading-mode="tabs"] .section-sources li:target { background: var(--m-primary-soft); outline-color: var(--m-primary-soft); }
+
+body[data-reading-mode="tabs"] .table-wrap { border-color: var(--m-border); background: var(--m-card); }
+body[data-reading-mode="tabs"] th { background: var(--m-card-2); color: var(--m-fg); }
+body[data-reading-mode="tabs"] th,
+body[data-reading-mode="tabs"] td { border-bottom-color: var(--m-border); }
+body[data-reading-mode="tabs"] .flow-node { background: var(--m-card-2); border-color: var(--m-border); color: var(--m-fg); }
+body[data-reading-mode="tabs"] .compare-lanes { border-color: var(--m-border); }
+body[data-reading-mode="tabs"] .compare-lanes .item { border-radius: 0; border-right: 1px solid var(--m-border); background: var(--m-card-2); }
+body[data-reading-mode="tabs"] .compare-lanes .item:nth-child(2) { background: var(--m-warn-soft); }
+body[data-reading-mode="tabs"] .compare-lanes .item:last-child { border-right: 0; background: var(--m-ok-soft); }
+body[data-reading-mode="tabs"] .compare-outcome { background: var(--m-primary-soft); color: var(--m-fg); }
+body[data-reading-mode="tabs"] .report-figure { background: var(--m-card-2); border-color: var(--m-border); }
+body[data-reading-mode="tabs"] .report-figure button { background: var(--m-card); color: var(--m-fg); border-color: var(--m-border); }
+body[data-reading-mode="tabs"] .tools input,
+body[data-reading-mode="tabs"] .tools button { background: var(--m-card-2); color: var(--m-fg); border-color: var(--m-border); }
+body[data-reading-mode="tabs"] .tools button.active { background: var(--m-primary); color: var(--m-primary-fg); border-color: var(--m-primary); }
+body[data-reading-mode="tabs"] .badge.good { background: var(--m-ok-soft); color: var(--m-ok); }
+body[data-reading-mode="tabs"] .badge.warn { background: var(--m-warn-soft); color: var(--m-warn); }
+body[data-reading-mode="tabs"] .badge.bad { background: var(--m-danger-soft); color: var(--m-danger); }
+body[data-reading-mode="tabs"] .badge.action { background: var(--m-primary-soft); color: var(--m-primary); }
+body[data-reading-mode="tabs"] .badge.pending,
+body[data-reading-mode="tabs"] .badge.muted { background: var(--m-carried-bg); color: var(--m-muted); }
+body[data-reading-mode="tabs"] .layer { background: var(--m-card-2); border-color: var(--m-border); padding: 14px; border-radius: 8px; }
+body[data-reading-mode="tabs"] .definition { border-bottom-color: var(--m-border); }
+body[data-reading-mode="tabs"] .definition blockquote { background: var(--m-card-2); border-left-color: var(--m-primary); color: var(--m-fg); }
+
+.modern-footer { font-size: 12px; color: var(--m-muted); padding: 6px 4px; text-align: center; }
+
+/* 第二层：悬停 / 聚焦轻量气泡 Popover */
+.detail-popover {
+  position: fixed;
+  z-index: 10020;
+  width: min(350px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  background: var(--m-popover-bg);
+  color: var(--m-fg);
+  border: 1px solid var(--m-primary);
+  border-radius: var(--m-radius);
+  padding: 12px 14px;
+  box-shadow: var(--m-shadow);
+  pointer-events: none;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.detail-popover.is-visible { opacity: 1; transform: translateY(0); }
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--m-border);
+}
+.pop-head strong { font-size: 13px; color: var(--m-primary); }
+.pop-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--m-primary-soft);
+  color: var(--m-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pop-summary { margin: 0 0 6px; color: var(--m-fg); }
+.pop-line { margin: 3px 0; color: var(--m-fg); }
+.pop-line b { color: var(--m-warn); font-weight: 700; }
+.pop-foot { margin-top: 7px; font-size: 11px; color: var(--m-muted); }
+
+/* 第三层：右侧滑出详情抽屉 Drawer */
+dialog.detail-drawer {
+  border: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(460px, 94vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: none;
+  background: var(--m-card);
+  color: var(--m-fg);
+  border-left: 1px solid var(--m-border);
+  box-shadow: -14px 0 40px rgba(0, 0, 0, 0.45);
+}
+dialog.detail-drawer::backdrop { background: rgba(5, 8, 15, 0.56); }
+.detail-drawer-inner { display: flex; flex-direction: column; height: 100%; }
+dialog.detail-drawer .drawer-head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--m-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.detail-drawer-heading h3 { margin: 0; font-size: 15px; line-height: 1.35; color: var(--m-fg); }
+dialog.detail-drawer .close {
+  border: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  color: var(--m-fg);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.detail-drawer-body {
+  padding: 16px 18px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.detail-drawer-summary { margin: 0; font-size: 13.5px; color: var(--m-fg); }
+.d-card {
+  background: var(--m-card-2);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  color: var(--m-fg);
+}
+.d-card.tone-danger { border-left: 3px solid var(--m-danger); }
+.d-card.tone-warn { border-left: 3px solid var(--m-warn); }
+.d-card.tone-ok { border-left: 3px solid var(--m-ok); }
+.d-card.tone-primary { border-left: 3px solid var(--m-primary); }
+.d-label { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; color: var(--m-primary); }
+.d-card.tone-danger .d-label { color: var(--m-danger); }
+.d-card.tone-warn .d-label { color: var(--m-warn); }
+.d-card.tone-ok .d-label { color: var(--m-ok); }
+.d-card.tone-muted .d-label { color: var(--m-muted); }
+
+.d-evidence {
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--m-card-2);
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.d-evidence small { color: var(--m-muted); }
+
+.detail-inventory-list { display: grid; gap: 12px; }
+.detail-inventory-card {
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detail-inventory-card:target { outline: 2px solid var(--m-primary); background: var(--m-primary-soft); }
+.detail-inv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.detail-inv-head h3 { margin: 0; font-size: 14px; }
+.detail-inv-summary { margin: 0; font-size: 13px; color: var(--m-muted); }
+
+/* 侧栏模式下的紧凑双按钮行 */
+.outline-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+body[data-reading-mode="focus"] #report-outline .print-report { margin-left: 0; }
+.theme-toggle-mini {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: white;
+  padding: 6px 9px;
+  color: #475467;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== 暗色主题全模式（focus / continuous / dialog / 传统图表）适配 ===== */
+html[data-theme="dark"] body { background: var(--m-bg); color: var(--m-fg); }
+html[data-theme="dark"] a { color: var(--m-primary); }
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .section-summary,
+html[data-theme="dark"] .section-subtitle,
+html[data-theme="dark"] .item-meta { color: var(--m-muted); }
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] #report-outline,
+html[data-theme="dark"] dialog:not(.figure-dialog),
+html[data-theme="dark"] .reader-dialog-head,
+html[data-theme="dark"] .report-figure,
+html[data-theme="dark"] .heading-tooltip,
+html[data-theme="dark"] .citation-popover {
+  background: var(--m-card);
+  color: var(--m-fg);
+  border-color: var(--m-border);
+}
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .layer,
+html[data-theme="dark"] .flow-node,
+html[data-theme="dark"] .tools input,
+html[data-theme="dark"] .tools button,
+html[data-theme="dark"] .close,
+html[data-theme="dark"] .print-report,
+html[data-theme="dark"] .theme-toggle-mini,
+html[data-theme="dark"] .view-controls button,
+html[data-theme="dark"] .reader-dialog-head button,
+html[data-theme="dark"] .report-figure button,
+html[data-theme="dark"] .scenario-explorer button,
+html[data-theme="dark"] .scenario-explorer select,
+html[data-theme="dark"] .reading-tools button,
+html[data-theme="dark"] .nav a {
+  background: var(--m-card-2);
+  color: var(--m-fg);
+  border-color: var(--m-border);
+}
+html[data-theme="dark"] #report-outline .nav a { background: transparent; color: var(--m-fg); }
+html[data-theme="dark"] #report-outline .nav a[aria-current] { background: var(--m-primary-soft); color: var(--m-primary); }
+html[data-theme="dark"] .outline-header h1,
+html[data-theme="dark"] .nav-highlights > a,
+html[data-theme="dark"] .verdict-label,
+html[data-theme="dark"] .reader-answer strong { color: var(--m-fg); }
+html[data-theme="dark"] .decision-limit { background: var(--m-warn-soft); color: var(--m-fg); border-left-color: var(--m-warn); }
+html[data-theme="dark"] .report-navigation,
+html[data-theme="dark"] .nav { background: var(--m-bg); border-color: var(--m-border); }
+html[data-theme="dark"] th { background: var(--m-card-2); color: var(--m-fg); }
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .fold,
+html[data-theme="dark"] .evidence,
+html[data-theme="dark"] .definition,
+html[data-theme="dark"] .drawer-head,
+html[data-theme="dark"] .overview-progress,
+html[data-theme="dark"] .nav-highlights,
+html[data-theme="dark"] .section-sources,
+html[data-theme="dark"] #report-outline .reading-position { border-color: var(--m-border); }
+html[data-theme="dark"] .inline-code { background: var(--m-code-bg); color: var(--m-fg); border-color: var(--m-border); }
+html[data-theme="dark"] .text-highlight { background: var(--m-warn-soft); color: var(--m-fg); }
+html[data-theme="dark"] .text-emphasis { color: var(--m-primary); }
+html[data-theme="dark"] .legacy-graph-box { fill: var(--m-card-2); stroke: var(--m-border); }
+html[data-theme="dark"] .legacy-graph-title { fill: var(--m-fg); }
+html[data-theme="dark"] .legacy-graph-hint { fill: var(--m-muted); }
+html[data-theme="dark"] .legacy-graph-edge-label { fill: var(--m-fg); stroke: var(--m-card); }
+html[data-theme="dark"] .term-popover { background: var(--m-popover-bg); color: var(--m-fg); border: 1px solid var(--m-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 900px) {
+  body[data-reading-mode="tabs"] .grid.grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .matrix-head { display: none; }
+  .matrix-row { grid-template-columns: minmax(0, 1fr); }
+  .matrix-group { border-right: 0; border-bottom: 1px solid var(--m-border); }
+  .matrix-col { border-right: 0; border-bottom: 1px dashed var(--m-border); }
+  .matrix-col:last-child { border-bottom: 0; }
+  .col-mob-label { display: block; }
+}
+
+@media (max-width: 620px) {
+  .modern-shell { padding: 10px 10px 28px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi-card { padding: 11px 12px; }
+  .kpi-val { font-size: 16px; }
+  body[data-reading-mode="tabs"] .grid.grid-2,
+  body[data-reading-mode="tabs"] .grid.grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .tab { padding: 7px 10px; font-size: 12px; }
+  body[data-reading-mode="tabs"] .section.tab-panel { padding: 14px 12px; }
+  .js-enabled .topbar-actions .hint-kbd,
+  .js-enabled .hint-kbd,
+  .hint-kbd { display: none; }
+}
+
+@media print {
+  html, body, html[data-theme="dark"] body {
+    --m-bg: #fff;
+    --m-card: #fff;
+    --m-card-2: #f8fafc;
+    --m-fg: #111;
+    --m-muted: #475569;
+    --m-border: #cbd5e1;
+    --m-primary: #1d4ed8;
+    --m-primary-soft: #eff6ff;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .modern-shell { max-width: none; padding: 0; gap: 10px; }
+  .topbar-actions, .tab-bar, .noscript-nav, .sub-filters, .copy-btn, .item-detail-link, .detail-popover, dialog.detail-drawer, .outline-actions {
+    display: none !important;
+  }
+  .tabs-ready body[data-reading-mode="tabs"] .tab-panel[hidden] { display: flex !important; }
+  body[data-reading-mode="tabs"] .section.tab-panel,
+  .kpi-card,
+  body[data-reading-mode="tabs"] .item,
+  body[data-reading-mode="tabs"] details.fold,
+  .callout,
+  .detail-inventory-card {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid-page;
+  }
+  [data-filter-tag][hidden] { display: flex !important; }
+  .matrix-head { display: grid !important; }
+  .matrix-row { grid-template-columns: 150px repeat(var(--matrix-cols, 3), minmax(0, 1fr)) !important; }
+  .col-mob-label { display: none !important; }
+  body[data-reading-mode="tabs"] a.cap-pill,
+  .cap-pill { background: #fff !important; color: #111 !important; border-color: #94a3b8 !important; }
+  .print-state { display: inline; font-size: 8.5pt; color: #475569; margin-left: 4px; }
+  .kpi-val, .callout-title { color: #1d4ed8 !important; }
+  body[data-reading-mode="tabs"] details.fold summary::after { display: none; }
+}
 </style></head><body data-reading-mode="focus">
-<aside class="report-outline no-print" id="report-outline"><header class="outline-header"><h1>处理能力怎样并入现有服务</h1><p>阅读提纲</p></header><nav class="nav" aria-label="报告内容"><ul><li class="outline-depth-0"><a href="#overview"><span class="outline-number">1</span> <span>核心结论</span></a></li><li class="outline-depth-0"><a href="#checks"><span class="outline-number">2</span> <span>验收</span></a><span class="heading-note nav-note"><button type="button" class="heading-help" aria-label="验收：怎样确认结果可信？" aria-describedby="checks-nav-subtitle" aria-expanded="false" title="怎样确认结果可信？">?</button><span class="section-subtitle heading-tooltip" id="checks-nav-subtitle" role="tooltip">怎样确认结果可信？</span></span></li><li class="outline-depth-0"><a href="#bounds"><span class="outline-number">3</span> <span>边界</span></a><span class="heading-note nav-note"><button type="button" class="heading-help" aria-label="边界：哪些内容仍需补齐？" aria-describedby="bounds-nav-subtitle" aria-expanded="false" title="哪些内容仍需补齐？">?</button><span class="section-subtitle heading-tooltip" id="bounds-nav-subtitle" role="tooltip">哪些内容仍需补齐？</span></span></li><li class="outline-depth-0"><a href="#appendix"><span class="outline-number">4</span> <span>附录</span></a></li></ul></nav><section class="nav-highlights" aria-label="全局重点"><h2>重点</h2><a href="#checks"><small>先验什么</small><strong>成功、拒绝、重复请求</strong></a><a href="#bounds"><small>范围</small><strong>虚构方案，尚待实施</strong></a></section><div class="reading-position js-only" id="reading-position" role="status">1 / 4 · 核心结论</div><button class="print-report js-only" data-print-report>打印完整报告</button></aside><main class="shell" id="report-main"><header class="hero print-only"><h1>处理能力怎样并入现有服务</h1></header><section class="section overview" id="overview" data-chapter="1"><h2 tabindex="-1"><span class="outline-number">1</span> 核心结论</h2><p class="verdict-label">沿用原入口，在同一进程补上处理能力</p><p>原页面继续使用，新增处理<a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="能力包：软件开发工具包；查看释义">能力包</a>（<a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a>）和状态查询。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></p><div class="overview-list"><ul class="overview-topics"><li><strong><a href="#checks">验收</a></strong><span>核对成功、拒绝和重复请求，保留同一编号。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#evidence-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></span></li><li><strong><a href="#bounds">边界</a></strong><span><a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a> 只负责处理能力，宿主仍负责入口与数据归属。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></span></li></ul><section class="overview-progress" aria-label="当前进度"><h3>当前进度</h3><ul><li><span class="badge action" data-attention="action" title="需继续推进">待实施</span><span><strong>改造与验收</strong> · 虚构方案，所有验收待执行。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#evidence-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></span></li></ul></section></div><figure class="change-diagram" id="change-diagram-integration" aria-labelledby="change-diagram-integration-heading" data-change-diagram><header class="change-diagram-header"><strong id="change-diagram-integration-heading">接法变化<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></strong><span class="diagram-change-key">＋ 新增 · ↻ 修改</span><div class="diagram-state-controls" role="group" aria-label="选择变化视图"><button type="button" data-diagram-view="before" aria-pressed="false" aria-controls="change-diagram-integration-before">改前</button><button type="button" data-diagram-view="change" aria-pressed="true" aria-controls="change-diagram-integration-change">变更</button><button type="button" data-diagram-view="after" aria-pressed="false" aria-controls="change-diagram-integration-after">改后</button></div></header><p class="diagram-note">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。</p><p class="diagram-scroll-hint">图较宽时可在图内左右滚动。</p><section class="diagram-scene" id="change-diagram-integration-before" data-diagram-state="before" aria-label="改前"><h4>改前</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 改前"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-before-title" aria-describedby="change-diagram-integration-before-description" style="--diagram-width:836px"><title id="change-diagram-integration-before-title">接法变化 · 改前</title><desc id="change-diagram-integration-before-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面、原服务入口。关系：原页面 → 原服务入口（提交请求）</desc><defs><marker id="change-diagram-integration-before-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-before-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-before-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-before-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-before-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g></svg></div></section><section class="diagram-scene" id="change-diagram-integration-change" data-diagram-state="change" aria-label="变更"><h4>变更</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 变更"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-change-title" aria-describedby="change-diagram-integration-change-description" style="--diagram-width:836px"><title id="change-diagram-integration-change-title">接法变化 · 变更</title><desc id="change-diagram-integration-change-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面＋状态查询、原服务入口、输入校验、任务处理、结果查询。关系：原页面＋状态查询 → 原服务入口（提交请求）；原服务入口 → 输入校验（校验输入）；输入校验 → 任务处理（合法则处理）；原服务入口 → 结果查询（按编号查询）</desc><defs><marker id="change-diagram-integration-change-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-change-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-change-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-change-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-change-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="host" data-edge-to="validate" data-change="added"><title>+ 校验输入</title><path d="M374 60.0H462" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="382.5" y="35.0" width="71.0" height="19" rx="3"/><text x="418.0" y="47.0" text-anchor="middle"><tspan x="418.0" dy="0">+ 校验输入</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="validate" data-edge-to="sdk" data-change="added"><title>+ 合法则处理</title><path d="M594 60.0H682" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="596.4" y="35.0" width="83.19999999999999" height="19" rx="3"/><text x="638.0" y="47.0" text-anchor="middle"><tspan x="638.0" dy="0">+ 合法则处理</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="host" data-edge-to="query" data-change="added"><title>+ 按编号查询</title><path d="M374 60.0H418.0V164.0H462" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="376.4" y="87.0" width="83.19999999999999" height="19" rx="3"/><text x="418.0" y="99.0" text-anchor="middle"><tspan x="418.0" dy="0">+ 按编号查询</tspan></text></g><g class="change-diagram-node state-modified" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面＋状态查询</tspan></text><g class="node-change-badge"><rect x="145" y="30" width="16" height="16" rx="8"/><text x="153" y="42" text-anchor="middle">↻</text></g></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g><g class="change-diagram-node state-added" data-node-id="validate" data-change="added" data-shape="process"><title>输入校验；处理／组件；＋ 新增</title><rect x="462" y="38" width="132" height="44" rx="6"/><text x="528.0" y="64.5" text-anchor="middle"><tspan x="528.0" dy="0">输入校验</tspan></text><g class="node-change-badge"><rect x="585" y="30" width="16" height="16" rx="8"/><text x="593" y="42" text-anchor="middle">+</text></g></g><g class="change-diagram-node state-added" data-node-id="sdk" data-change="added" data-shape="process"><title>任务处理；处理／组件；＋ 新增</title><rect x="682" y="38" width="132" height="44" rx="6"/><text x="748.0" y="64.5" text-anchor="middle"><tspan x="748.0" dy="0">任务处理</tspan></text><g class="node-change-badge"><rect x="805" y="30" width="16" height="16" rx="8"/><text x="813" y="42" text-anchor="middle">+</text></g></g><g class="change-diagram-node state-added" data-node-id="query" data-change="added" data-shape="process"><title>结果查询；处理／组件；＋ 新增</title><rect x="462" y="142" width="132" height="44" rx="6"/><text x="528.0" y="168.5" text-anchor="middle"><tspan x="528.0" dy="0">结果查询</tspan></text><g class="node-change-badge"><rect x="585" y="134" width="16" height="16" rx="8"/><text x="593" y="146" text-anchor="middle">+</text></g></g></svg></div></section><section class="diagram-scene" id="change-diagram-integration-after" data-diagram-state="after" aria-label="改后"><h4>改后</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 改后"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-after-title" aria-describedby="change-diagram-integration-after-description" style="--diagram-width:836px"><title id="change-diagram-integration-after-title">接法变化 · 改后</title><desc id="change-diagram-integration-after-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面＋状态查询、原服务入口、输入校验、任务处理、结果查询。关系：原页面＋状态查询 → 原服务入口（提交请求）；原服务入口 → 输入校验（校验输入）；输入校验 → 任务处理（合法则处理）；原服务入口 → 结果查询（按编号查询）</desc><defs><marker id="change-diagram-integration-after-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-after-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-after-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-after-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="host" data-edge-to="validate" data-change="added"><title>校验输入</title><path d="M374 60.0H462" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="388.6" y="35.0" width="58.8" height="19" rx="3"/><text x="418.0" y="47.0" text-anchor="middle"><tspan x="418.0" dy="0">校验输入</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="validate" data-edge-to="sdk" data-change="added"><title>合法则处理</title><path d="M594 60.0H682" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="602.5" y="35.0" width="71.0" height="19" rx="3"/><text x="638.0" y="47.0" text-anchor="middle"><tspan x="638.0" dy="0">合法则处理</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="host" data-edge-to="query" data-change="added"><title>按编号查询</title><path d="M374 60.0H418.0V164.0H462" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="382.5" y="87.0" width="71.0" height="19" rx="3"/><text x="418.0" y="99.0" text-anchor="middle"><tspan x="418.0" dy="0">按编号查询</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面＋状态查询</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="validate" data-change="added" data-shape="process"><title>输入校验；处理／组件；＋ 新增</title><rect x="462" y="38" width="132" height="44" rx="6"/><text x="528.0" y="64.5" text-anchor="middle"><tspan x="528.0" dy="0">输入校验</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="sdk" data-change="added" data-shape="process"><title>任务处理；处理／组件；＋ 新增</title><rect x="682" y="38" width="132" height="44" rx="6"/><text x="748.0" y="64.5" text-anchor="middle"><tspan x="748.0" dy="0">任务处理</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="query" data-change="added" data-shape="process"><title>结果查询；处理／组件；＋ 新增</title><rect x="462" y="142" width="132" height="44" rx="6"/><text x="528.0" y="168.5" text-anchor="middle"><tspan x="528.0" dy="0">结果查询</tspan></text></g></svg></div></section><details class="change-diagram-legend" open><summary>图例</summary><div><span data-legend-shape="process"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="6"/></svg>处理／组件</span><span class="state-key state-unchanged" data-legend-change="unchanged">保留</span><span class="state-key state-added" data-legend-change="added">＋ 新增</span><span class="state-key state-modified" data-legend-change="modified">↻ 修改</span><span data-legend-edge="solid"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none"/></svg>实线箭头：关系／调用方向</span><span data-legend-group><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect class="legend-group" x="2" y="3" width="28" height="18" rx="3"/></svg>背景框：同一边界／分组</span></div></details></figure><p class="reader-answer"><strong>下一步：</strong>集成组先接通提交、处理、查询，再验无效输入和重复请求。</p><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="evidence-1" value="1" tabindex="-1"><div class="source-title"><a href="#source-detail-1">虚构设计稿</a></div></li><li id="evidence-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="checks" data-chapter="2"><h2 tabindex="-1"><span class="outline-number">2</span> 验收</h2><p class="section-subtitle nav-subtitle">怎样确认结果可信？</p><div class="section-summary"><p>核对成功、拒绝和重复请求，保留同一编号。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></p></div><div class="section-content"><figure class="change-diagram" id="change-diagram-acceptance" aria-labelledby="change-diagram-acceptance-heading" data-change-diagram><header class="change-diagram-header"><strong id="change-diagram-acceptance-heading">成功与拒绝都要验证<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></strong></header><p class="diagram-note">待执行的验收计划；箭头文字说明分支，不执行业务。</p><p class="diagram-scroll-hint">图较宽时可在图内左右滚动。</p><section class="diagram-scene" id="change-diagram-acceptance-after" data-diagram-state="after" aria-label="结构"><h4>结构</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="成功与拒绝都要验证 · 结构"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 622" width="396" height="622" role="img" aria-labelledby="change-diagram-acceptance-after-title" aria-describedby="change-diagram-acceptance-after-description" style="--diagram-width:396px"><title id="change-diagram-acceptance-after-title">成功与拒绝都要验证 · 结构</title><desc id="change-diagram-acceptance-after-description">待执行的验收计划；箭头文字说明分支，不执行业务。节点：开始、提交输入、输入有效？、记录唯一结果、拒绝并提示原因、可查询结果。关系：开始 → 提交输入（开始提交）；提交输入 → 输入有效？（校验输入）；输入有效？ → 记录唯一结果（是：去重处理）；输入有效？ → 拒绝并提示原因（否：拒绝）；记录唯一结果 → 可查询结果（返回编号）</desc><defs><marker id="change-diagram-acceptance-after-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-acceptance-after-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-acceptance-after-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-acceptance-after-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="start" data-edge-to="input" data-change="unchanged"><title>开始提交</title><path d="M88.0 102V162" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="120.0" width="58.8" height="19" rx="3"/><text x="150.0" y="132.0" text-anchor="middle"><tspan x="150.0" dy="0">开始提交</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="input" data-edge-to="valid" data-change="unchanged"><title>校验输入</title><path d="M88.0 226V286" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="244.0" width="58.8" height="19" rx="3"/><text x="150.0" y="256.0" text-anchor="middle"><tspan x="150.0" dy="0">校验输入</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="valid" data-edge-to="save" data-change="unchanged"><title>是：去重处理</title><path d="M88.0 350V410" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="108.4" y="368.0" width="83.19999999999999" height="19" rx="3"/><text x="150.0" y="380.0" text-anchor="middle"><tspan x="150.0" dy="0">是：去重处理</tspan></text></g><g class="change-diagram-edge state-unchanged edge-dashed" data-edge-from="valid" data-edge-to="reject" data-change="unchanged"><title>否：拒绝</title><path d="M154 318.0H242" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="168.6" y="293.0" width="58.8" height="19" rx="3"/><text x="198.0" y="305.0" text-anchor="middle"><tspan x="198.0" dy="0">否：拒绝</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="save" data-edge-to="end" data-change="unchanged"><title>返回编号</title><path d="M88.0 474V534" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="492.0" width="58.8" height="19" rx="3"/><text x="150.0" y="504.0" text-anchor="middle"><tspan x="150.0" dy="0">返回编号</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="start" data-change="unchanged" data-shape="terminator"><title>开始；开始／结束</title><rect x="22" y="38" width="132" height="64" rx="32.0"/><text x="88.0" y="74.5" text-anchor="middle"><tspan x="88.0" dy="0">开始</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="input" data-change="unchanged" data-shape="data"><title>提交输入；输入／输出</title><polygon points="40,162 154,162 136,226 22,226"/><text x="88.0" y="198.5" text-anchor="middle"><tspan x="88.0" dy="0">提交输入</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="valid" data-change="unchanged" data-shape="decision"><title>输入有效？；判断／分支</title><polygon points="88.0,286 154,318.0 88.0,350 22,318.0"/><text x="88.0" y="322.5" text-anchor="middle"><tspan x="88.0" dy="0">输入有效？</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="save" data-change="unchanged" data-shape="store"><title>记录唯一结果；数据存储</title><path d="M22 422a66.0 12 0 0 1 132 0v40a66.0 12 0 0 1 -132 0Z"/><ellipse class="store-top" cx="88.0" cy="422" rx="66.0" ry="12"/><text x="88.0" y="446.5" text-anchor="middle"><tspan x="88.0" dy="0">记录唯一结果</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="reject" data-change="unchanged" data-shape="process"><title>拒绝并提示原因；处理／组件</title><rect x="242" y="286" width="132" height="64" rx="6"/><text x="308.0" y="322.5" text-anchor="middle"><tspan x="308.0" dy="0">拒绝并提示原因</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="end" data-change="unchanged" data-shape="terminator"><title>可查询结果；开始／结束</title><rect x="22" y="534" width="132" height="64" rx="32.0"/><text x="88.0" y="570.5" text-anchor="middle"><tspan x="88.0" dy="0">可查询结果</tspan></text></g></svg></div></section><details class="change-diagram-legend" open><summary>图例</summary><div><span data-legend-shape="process"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="6"/></svg>处理／组件</span><span data-legend-shape="decision"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><polygon points="16.0,2 30,11.0 16.0,20 2,11.0"/></svg>判断／分支</span><span data-legend-shape="terminator"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="9.0"/></svg>开始／结束</span><span data-legend-shape="store"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 5.6a14.0 3.6 0 0 1 28 0v10.8a14.0 3.6 0 0 1 -28 0Z"/><ellipse class="store-top" cx="16.0" cy="5.6" rx="14.0" ry="3.6"/></svg>数据存储</span><span data-legend-shape="data"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><polygon points="20,2 30,2 12,20 2,20"/></svg>输入／输出</span><span data-legend-edge="solid"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none"/></svg>实线箭头：关系／调用方向</span><span data-legend-edge="dashed"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none" stroke-dasharray="4 3"/></svg>虚线箭头：具体关系见边标签</span></div></details></figure></div><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="source-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="bounds" data-chapter="3"><h2 tabindex="-1"><span class="outline-number">3</span> 边界</h2><p class="section-subtitle nav-subtitle">哪些内容仍需补齐？</p><div class="section-summary"><p><a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a> 只负责处理能力，宿主仍负责入口与数据归属。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#source-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></p></div><div class="section-content"><div class="table-wrap" tabindex="0" role="region" aria-label="边界"><table class="content-table"><thead><tr><th scope="col">负责方</th><th scope="col">动作</th></tr></thead><tbody><tr><td data-label="负责方"><p>宿主</p></td><td data-label="动作"><p>校验入口、关联请求与结果。</p></td></tr><tr><td data-label="负责方"><p>集成组</p></td><td data-label="动作"><p>核对事务与异常恢复，再登记验收结果。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></p></td></tr></tbody></table></div><details class="fold" id="outline-3-1" data-fold><summary><span class="outline-number">3.1</span> 原示意图</summary><div class="fold-body"><figure class="report-figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3ODAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNzgwIDIwMCI+PHJlY3Qgd2lkdGg9Ijc4MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmOGZhZmMiLz48ZyBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjOTRhM2I4Ij48cmVjdCB4PSIyMCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjxyZWN0IHg9IjI5MCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjxyZWN0IHg9IjU2MCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjwvZz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzE4MjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMTIwIiB5PSIxMDgiPuS4muWKoeWFpeWPozwvdGV4dD48dGV4dCB4PSIzOTAiIHk9IjEwOCI+5p2D6ZmQ5Yik5a6aPC90ZXh0Pjx0ZXh0IHg9IjY2MCIgeT0iMTA4Ij7kuJrliqHmiafooYw8L3RleHQ+PC9nPjxwYXRoIGQ9Ik0yMjAgMTAwSDI5ME00OTAgMTAwSDU2MCIgc3Ryb2tlPSIjMTc1Y2QzIiBzdHJva2Utd2lkdGg9IjMiLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzM0NDA1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjU1IiB5PSIzOCI+5Y+v5L+h6K+35rGCPC90ZXh0Pjx0ZXh0IHg9IjUyNSIgeT0iMzgiPuWFgeiuuOWQjue7p+e7rTwvdGV4dD48L2c+PC9zdmc+Cg==" alt="虚构原架构示意" tabindex="0" role="button"><figcaption>示意图用于图片交互检查，不是运行截图。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#source-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></figcaption></figure></div></details></div><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="source-1" value="1" tabindex="-1"><div class="source-title"><a href="#source-detail-1">虚构设计稿</a></div></li><li id="source-2-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="appendix" data-chapter="4"><h2 tabindex="-1"><span class="outline-number">4</span> 附录</h2><details class="fold" id="outline-4-1" data-fold><summary><span class="outline-number">4.1</span> 范围与背景</summary><div class="fold-body"><div class="report-meta"><p>先看接法变化，再看验收和边界；全部内容均为虚构方案。</p><div class="meta"><span>技术方案简报</span><span>生成时间：虚构示例</span><span>未运行服务，不构成业务验收</span></div></div></div></details><details class="fold" id="outline-4-2" data-fold><summary><span class="outline-number">4.2</span> 来源详情与限制</summary><div class="fold-body"><div class="table-wrap" role="region" aria-label="证据清单" tabindex="0"><table class="content-table evidence-table"><thead><tr><th scope="col">编号与证明内容</th><th scope="col">来源与原项入口</th><th scope="col">范围与限制</th></tr></thead><tbody><tr id="source-detail-1" tabindex="-1"><td data-label="编号与证明内容"><strong>[1]</strong><p>演示保留原入口、引入进程内能力的设计。</p></td><td data-label="来源与原项入口"><p>虚构设计稿</p><p>接法说明</p><p>未提供可跳转原项；请按来源与定位核对。</p></td><td data-label="范围与限制"><ul><li>源码与构建</li><li>限制：设计材料，不证明已经实现。</li></ul></td></tr><tr id="source-detail-2" tabindex="-1"><td data-label="编号与证明内容"><strong>[2]</strong><p>要求有效输入可查询结果，重复请求不重复处理。</p></td><td data-label="来源与原项入口"><p>虚构验收计划</p><p>示例没有真实测试记录。</p></td><td data-label="范围与限制"><ul><li>运行与交互</li><li>限制：计划，不是执行结果。</li></ul></td></tr></tbody></table></div></div></details><details class="fold" id="outline-4-3" data-fold><summary><span class="outline-number">4.3</span> 代号与术语原文释义</summary><div class="fold-body"><p>下划线原词可悬停或聚焦预览，点击查看完整原文、解释与出处。无脚本时跳到本表；打印保留全部释义。</p><article class="definition" id="term-detail-1"><h3>SDK · 软件开发工具包</h3><p><strong>通俗解释：</strong>这里指供原服务直接调用的能力包。</p><p><strong>适用边界：</strong>本例用词，不表示已有可发布产物。</p></article></div></details></section><footer class="print-only">处理能力怎样并入现有服务 · 虚构示例</footer></main>
+<aside class="report-outline no-print" id="report-outline"><header class="outline-header"><h1>处理能力怎样并入现有服务</h1><p>阅读提纲</p></header><nav class="nav" aria-label="报告内容"><ul><li class="outline-depth-0"><a href="#overview"><span class="outline-number">1</span> <span>核心结论</span></a></li><li class="outline-depth-0"><a href="#checks"><span class="outline-number">2</span> <span>验收</span></a><span class="heading-note nav-note"><button type="button" class="heading-help" aria-label="验收：怎样确认结果可信？" aria-describedby="checks-nav-subtitle" aria-expanded="false" title="怎样确认结果可信？">?</button><span class="section-subtitle heading-tooltip" id="checks-nav-subtitle" role="tooltip">怎样确认结果可信？</span></span></li><li class="outline-depth-0"><a href="#bounds"><span class="outline-number">3</span> <span>边界</span></a><span class="heading-note nav-note"><button type="button" class="heading-help" aria-label="边界：哪些内容仍需补齐？" aria-describedby="bounds-nav-subtitle" aria-expanded="false" title="哪些内容仍需补齐？">?</button><span class="section-subtitle heading-tooltip" id="bounds-nav-subtitle" role="tooltip">哪些内容仍需补齐？</span></span></li><li class="outline-depth-0"><a href="#appendix"><span class="outline-number">4</span> <span>附录</span></a></li></ul></nav><section class="nav-highlights" aria-label="全局重点"><h2>重点</h2><a href="#checks"><small>先验什么</small><strong>成功、拒绝、重复请求</strong></a><a href="#bounds"><small>范围</small><strong>虚构方案，尚待实施</strong></a></section><div class="reading-position js-only" id="reading-position" role="status">1 / 4 · 核心结论</div><div class="outline-actions js-only"><button class="print-report" data-print-report>打印完整报告</button><button type="button" class="theme-toggle-mini" id="theme-toggle" aria-pressed="false">主题</button></div></aside><main class="shell" id="report-main"><header class="hero print-only"><h1>处理能力怎样并入现有服务</h1></header><section class="section overview" id="overview" data-chapter="1"><h2 tabindex="-1"><span class="outline-number">1</span> 核心结论</h2><p class="verdict-label">沿用原入口，在同一进程补上处理能力</p><p>原页面继续使用，新增处理<a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="能力包：软件开发工具包；查看释义">能力包</a>（<a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a>）和状态查询。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></p><div class="overview-list"><ul class="overview-topics"><li><strong><a href="#checks">验收</a></strong><span>核对成功、拒绝和重复请求，保留同一编号。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#evidence-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></span></li><li><strong><a href="#bounds">边界</a></strong><span><a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a> 只负责处理能力，宿主仍负责入口与数据归属。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></span></li></ul><section class="overview-progress" aria-label="当前进度"><h3>当前进度</h3><ul><li><span class="badge action" data-attention="action" title="需继续推进">待实施</span><span><strong>改造与验收</strong> · 虚构方案，所有验收待执行。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#evidence-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></span></li></ul></section></div><figure class="change-diagram" id="change-diagram-integration" aria-labelledby="change-diagram-integration-heading" data-change-diagram><header class="change-diagram-header"><strong id="change-diagram-integration-heading">接法变化<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#evidence-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></strong><span class="diagram-change-key">＋ 新增 · ↻ 修改</span><div class="diagram-state-controls" role="group" aria-label="选择变化视图"><button type="button" data-diagram-view="before" aria-pressed="false" aria-controls="change-diagram-integration-before">改前</button><button type="button" data-diagram-view="change" aria-pressed="true" aria-controls="change-diagram-integration-change">变更</button><button type="button" data-diagram-view="after" aria-pressed="false" aria-controls="change-diagram-integration-after">改后</button></div></header><p class="diagram-note">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。</p><p class="diagram-scroll-hint">图较宽时可在图内左右滚动。</p><section class="diagram-scene" id="change-diagram-integration-before" data-diagram-state="before" aria-label="改前"><h4>改前</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 改前"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-before-title" aria-describedby="change-diagram-integration-before-description" style="--diagram-width:836px"><title id="change-diagram-integration-before-title">接法变化 · 改前</title><desc id="change-diagram-integration-before-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面、原服务入口。关系：原页面 → 原服务入口（提交请求）</desc><defs><marker id="change-diagram-integration-before-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-unchanged" d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-before-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-added" d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-before-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-removed" d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-before-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-modified" d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-before-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g></svg></div></section><section class="diagram-scene" id="change-diagram-integration-change" data-diagram-state="change" aria-label="变更"><h4>变更</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 变更"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-change-title" aria-describedby="change-diagram-integration-change-description" style="--diagram-width:836px"><title id="change-diagram-integration-change-title">接法变化 · 变更</title><desc id="change-diagram-integration-change-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面＋状态查询、原服务入口、输入校验、任务处理、结果查询。关系：原页面＋状态查询 → 原服务入口（提交请求）；原服务入口 → 输入校验（校验输入）；输入校验 → 任务处理（合法则处理）；原服务入口 → 结果查询（按编号查询）</desc><defs><marker id="change-diagram-integration-change-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-unchanged" d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-change-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-added" d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-change-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-removed" d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-change-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-modified" d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-change-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="host" data-edge-to="validate" data-change="added"><title>+ 校验输入</title><path d="M374 60.0H462" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="382.5" y="35.0" width="71.0" height="19" rx="3"/><text x="418.0" y="47.0" text-anchor="middle"><tspan x="418.0" dy="0">+ 校验输入</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="validate" data-edge-to="sdk" data-change="added"><title>+ 合法则处理</title><path d="M594 60.0H682" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="596.4" y="35.0" width="83.19999999999999" height="19" rx="3"/><text x="638.0" y="47.0" text-anchor="middle"><tspan x="638.0" dy="0">+ 合法则处理</tspan></text></g><g class="change-diagram-edge state-added edge-solid" data-edge-from="host" data-edge-to="query" data-change="added"><title>+ 按编号查询</title><path d="M374 60.0H418.0V164.0H462" marker-end="url(#change-diagram-integration-change-added)"/><rect class="edge-label-bg" x="376.4" y="87.0" width="83.19999999999999" height="19" rx="3"/><text x="418.0" y="99.0" text-anchor="middle"><tspan x="418.0" dy="0">+ 按编号查询</tspan></text></g><g class="change-diagram-node state-modified" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面＋状态查询</tspan></text><g class="node-change-badge"><rect x="145" y="30" width="16" height="16" rx="8"/><text x="153" y="42" text-anchor="middle">↻</text></g></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g><g class="change-diagram-node state-added" data-node-id="validate" data-change="added" data-shape="process"><title>输入校验；处理／组件；＋ 新增</title><rect x="462" y="38" width="132" height="44" rx="6"/><text x="528.0" y="64.5" text-anchor="middle"><tspan x="528.0" dy="0">输入校验</tspan></text><g class="node-change-badge"><rect x="585" y="30" width="16" height="16" rx="8"/><text x="593" y="42" text-anchor="middle">+</text></g></g><g class="change-diagram-node state-added" data-node-id="sdk" data-change="added" data-shape="process"><title>任务处理；处理／组件；＋ 新增</title><rect x="682" y="38" width="132" height="44" rx="6"/><text x="748.0" y="64.5" text-anchor="middle"><tspan x="748.0" dy="0">任务处理</tspan></text><g class="node-change-badge"><rect x="805" y="30" width="16" height="16" rx="8"/><text x="813" y="42" text-anchor="middle">+</text></g></g><g class="change-diagram-node state-added" data-node-id="query" data-change="added" data-shape="process"><title>结果查询；处理／组件；＋ 新增</title><rect x="462" y="142" width="132" height="44" rx="6"/><text x="528.0" y="168.5" text-anchor="middle"><tspan x="528.0" dy="0">结果查询</tspan></text><g class="node-change-badge"><rect x="585" y="134" width="16" height="16" rx="8"/><text x="593" y="146" text-anchor="middle">+</text></g></g></svg></div></section><section class="diagram-scene" id="change-diagram-integration-after" data-diagram-state="after" aria-label="改后"><h4>改后</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="接法变化 · 改后"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 210" width="836" height="210" role="img" aria-labelledby="change-diagram-integration-after-title" aria-describedby="change-diagram-integration-after-description" style="--diagram-width:836px"><title id="change-diagram-integration-after-title">接法变化 · 改后</title><desc id="change-diagram-integration-after-description">虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。节点：原页面＋状态查询、原服务入口、输入校验、任务处理、结果查询。关系：原页面＋状态查询 → 原服务入口（提交请求）；原服务入口 → 输入校验（校验输入）；输入校验 → 任务处理（合法则处理）；原服务入口 → 结果查询（按编号查询）</desc><defs><marker id="change-diagram-integration-after-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-unchanged" d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-integration-after-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-added" d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-integration-after-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-removed" d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-integration-after-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-modified" d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-group"><rect x="224" y="4" width="608" height="200" rx="8"/><text x="236" y="24">同一服务进程</text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="page" data-edge-to="host" data-change="unchanged"><title>提交请求</title><path d="M154 60.0H242" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="168.6" y="35.0" width="58.8" height="19" rx="3"/><text x="198.0" y="47.0" text-anchor="middle"><tspan x="198.0" dy="0">提交请求</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="host" data-edge-to="validate" data-change="added"><title>校验输入</title><path d="M374 60.0H462" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="388.6" y="35.0" width="58.8" height="19" rx="3"/><text x="418.0" y="47.0" text-anchor="middle"><tspan x="418.0" dy="0">校验输入</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="validate" data-edge-to="sdk" data-change="added"><title>合法则处理</title><path d="M594 60.0H682" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="602.5" y="35.0" width="71.0" height="19" rx="3"/><text x="638.0" y="47.0" text-anchor="middle"><tspan x="638.0" dy="0">合法则处理</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="host" data-edge-to="query" data-change="added"><title>按编号查询</title><path d="M374 60.0H418.0V164.0H462" marker-end="url(#change-diagram-integration-after-unchanged)"/><rect class="edge-label-bg" x="382.5" y="87.0" width="71.0" height="19" rx="3"/><text x="418.0" y="99.0" text-anchor="middle"><tspan x="418.0" dy="0">按编号查询</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="page" data-change="modified" data-shape="process"><title>原页面 → 原页面＋状态查询；处理／组件；↻ 修改</title><rect x="22" y="38" width="132" height="44" rx="6"/><text x="88.0" y="64.5" text-anchor="middle"><tspan x="88.0" dy="0">原页面＋状态查询</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="host" data-change="unchanged" data-shape="process"><title>原服务入口；处理／组件；保留</title><rect x="242" y="38" width="132" height="44" rx="6"/><text x="308.0" y="64.5" text-anchor="middle"><tspan x="308.0" dy="0">原服务入口</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="validate" data-change="added" data-shape="process"><title>输入校验；处理／组件；＋ 新增</title><rect x="462" y="38" width="132" height="44" rx="6"/><text x="528.0" y="64.5" text-anchor="middle"><tspan x="528.0" dy="0">输入校验</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="sdk" data-change="added" data-shape="process"><title>任务处理；处理／组件；＋ 新增</title><rect x="682" y="38" width="132" height="44" rx="6"/><text x="748.0" y="64.5" text-anchor="middle"><tspan x="748.0" dy="0">任务处理</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="query" data-change="added" data-shape="process"><title>结果查询；处理／组件；＋ 新增</title><rect x="462" y="142" width="132" height="44" rx="6"/><text x="528.0" y="168.5" text-anchor="middle"><tspan x="528.0" dy="0">结果查询</tspan></text></g></svg></div></section><details class="change-diagram-legend" open><summary>图例</summary><div><span data-legend-shape="process"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="6"/></svg>处理／组件</span><span class="state-key state-unchanged" data-legend-change="unchanged">保留</span><span class="state-key state-added" data-legend-change="added">＋ 新增</span><span class="state-key state-modified" data-legend-change="modified">↻ 修改</span><span data-legend-edge="solid"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none"/></svg>实线箭头：关系／调用方向</span><span data-legend-group><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect class="legend-group" x="2" y="3" width="28" height="18" rx="3"/></svg>背景框：同一边界／分组</span></div></details></figure><p class="reader-answer"><strong>下一步：</strong>集成组先接通提交、处理、查询，再验无效输入和重复请求。</p><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="evidence-1" value="1" tabindex="-1"><div class="source-title"><a href="#source-detail-1">虚构设计稿</a></div></li><li id="evidence-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="checks" data-chapter="2"><h2 tabindex="-1"><span class="outline-number">2</span> 验收</h2><p class="section-subtitle nav-subtitle">怎样确认结果可信？</p><div class="section-summary"><p>核对成功、拒绝和重复请求，保留同一编号。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></p></div><div class="section-content"><figure class="change-diagram" id="change-diagram-acceptance" aria-labelledby="change-diagram-acceptance-heading" data-change-diagram><header class="change-diagram-header"><strong id="change-diagram-acceptance-heading">成功与拒绝都要验证<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></strong></header><p class="diagram-note">待执行的验收计划；箭头文字说明分支，不执行业务。</p><p class="diagram-scroll-hint">图较宽时可在图内左右滚动。</p><section class="diagram-scene" id="change-diagram-acceptance-after" data-diagram-state="after" aria-label="结构"><h4>结构</h4><div class="change-diagram-canvas" tabindex="0" role="region" aria-label="成功与拒绝都要验证 · 结构"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 622" width="396" height="622" role="img" aria-labelledby="change-diagram-acceptance-after-title" aria-describedby="change-diagram-acceptance-after-description" style="--diagram-width:396px"><title id="change-diagram-acceptance-after-title">成功与拒绝都要验证 · 结构</title><desc id="change-diagram-acceptance-after-description">待执行的验收计划；箭头文字说明分支，不执行业务。节点：开始、提交输入、输入有效？、记录唯一结果、拒绝并提示原因、可查询结果。关系：开始 → 提交输入（开始提交）；提交输入 → 输入有效？（校验输入）；输入有效？ → 记录唯一结果（是：去重处理）；输入有效？ → 拒绝并提示原因（否：拒绝）；记录唯一结果 → 可查询结果（返回编号）</desc><defs><marker id="change-diagram-acceptance-after-unchanged" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-unchanged" d="M0 0L8 4L0 8Z" fill="#64748b"/></marker><marker id="change-diagram-acceptance-after-added" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-added" d="M0 0L8 4L0 8Z" fill="#15803d"/></marker><marker id="change-diagram-acceptance-after-removed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-removed" d="M0 0L8 4L0 8Z" fill="#b42318"/></marker><marker id="change-diagram-acceptance-after-modified" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-modified" d="M0 0L8 4L0 8Z" fill="#b45309"/></marker></defs><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="start" data-edge-to="input" data-change="unchanged"><title>开始提交</title><path d="M88.0 102V162" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="120.0" width="58.8" height="19" rx="3"/><text x="150.0" y="132.0" text-anchor="middle"><tspan x="150.0" dy="0">开始提交</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="input" data-edge-to="valid" data-change="unchanged"><title>校验输入</title><path d="M88.0 226V286" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="244.0" width="58.8" height="19" rx="3"/><text x="150.0" y="256.0" text-anchor="middle"><tspan x="150.0" dy="0">校验输入</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="valid" data-edge-to="save" data-change="unchanged"><title>是：去重处理</title><path d="M88.0 350V410" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="108.4" y="368.0" width="83.19999999999999" height="19" rx="3"/><text x="150.0" y="380.0" text-anchor="middle"><tspan x="150.0" dy="0">是：去重处理</tspan></text></g><g class="change-diagram-edge state-unchanged edge-dashed" data-edge-from="valid" data-edge-to="reject" data-change="unchanged"><title>否：拒绝</title><path d="M154 318.0H242" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="168.6" y="293.0" width="58.8" height="19" rx="3"/><text x="198.0" y="305.0" text-anchor="middle"><tspan x="198.0" dy="0">否：拒绝</tspan></text></g><g class="change-diagram-edge state-unchanged edge-solid" data-edge-from="save" data-edge-to="end" data-change="unchanged"><title>返回编号</title><path d="M88.0 474V534" marker-end="url(#change-diagram-acceptance-after-unchanged)"/><rect class="edge-label-bg" x="120.6" y="492.0" width="58.8" height="19" rx="3"/><text x="150.0" y="504.0" text-anchor="middle"><tspan x="150.0" dy="0">返回编号</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="start" data-change="unchanged" data-shape="terminator"><title>开始；开始／结束</title><rect x="22" y="38" width="132" height="64" rx="32.0"/><text x="88.0" y="74.5" text-anchor="middle"><tspan x="88.0" dy="0">开始</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="input" data-change="unchanged" data-shape="data"><title>提交输入；输入／输出</title><polygon points="40,162 154,162 136,226 22,226"/><text x="88.0" y="198.5" text-anchor="middle"><tspan x="88.0" dy="0">提交输入</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="valid" data-change="unchanged" data-shape="decision"><title>输入有效？；判断／分支</title><polygon points="88.0,286 154,318.0 88.0,350 22,318.0"/><text x="88.0" y="322.5" text-anchor="middle"><tspan x="88.0" dy="0">输入有效？</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="save" data-change="unchanged" data-shape="store"><title>记录唯一结果；数据存储</title><path d="M22 422a66.0 12 0 0 1 132 0v40a66.0 12 0 0 1 -132 0Z"/><ellipse class="store-top" cx="88.0" cy="422" rx="66.0" ry="12"/><text x="88.0" y="446.5" text-anchor="middle"><tspan x="88.0" dy="0">记录唯一结果</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="reject" data-change="unchanged" data-shape="process"><title>拒绝并提示原因；处理／组件</title><rect x="242" y="286" width="132" height="64" rx="6"/><text x="308.0" y="322.5" text-anchor="middle"><tspan x="308.0" dy="0">拒绝并提示原因</tspan></text></g><g class="change-diagram-node state-unchanged" data-node-id="end" data-change="unchanged" data-shape="terminator"><title>可查询结果；开始／结束</title><rect x="22" y="534" width="132" height="64" rx="32.0"/><text x="88.0" y="570.5" text-anchor="middle"><tspan x="88.0" dy="0">可查询结果</tspan></text></g></svg></div></section><details class="change-diagram-legend" open><summary>图例</summary><div><span data-legend-shape="process"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="6"/></svg>处理／组件</span><span data-legend-shape="decision"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><polygon points="16.0,2 30,11.0 16.0,20 2,11.0"/></svg>判断／分支</span><span data-legend-shape="terminator"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="9.0"/></svg>开始／结束</span><span data-legend-shape="store"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 5.6a14.0 3.6 0 0 1 28 0v10.8a14.0 3.6 0 0 1 -28 0Z"/><ellipse class="store-top" cx="16.0" cy="5.6" rx="14.0" ry="3.6"/></svg>数据存储</span><span data-legend-shape="data"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><polygon points="20,2 30,2 12,20 2,20"/></svg>输入／输出</span><span data-legend-edge="solid"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none"/></svg>实线箭头：关系／调用方向</span><span data-legend-edge="dashed"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M2 12H29M23 7L29 12L23 17" fill="none" stroke-dasharray="4 3"/></svg>虚线箭头：具体关系见边标签</span></div></details></figure></div><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="source-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="bounds" data-chapter="3"><h2 tabindex="-1"><span class="outline-number">3</span> 边界</h2><p class="section-subtitle nav-subtitle">哪些内容仍需补齐？</p><div class="section-summary"><p><a class="term" data-glossary="0" title="软件开发工具包：这里指供原服务直接调用的能力包。" href="#term-detail-1" aria-label="SDK：软件开发工具包；查看释义">SDK</a> 只负责处理能力，宿主仍负责入口与数据归属。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#source-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></p></div><div class="section-content"><div class="table-wrap" tabindex="0" role="region" aria-label="边界"><table class="content-table"><thead><tr><th scope="col">负责方</th><th scope="col">动作</th></tr></thead><tbody><tr><td data-label="负责方"><p>宿主</p></td><td data-label="动作"><p>校验入口、关联请求与结果。</p></td></tr><tr><td data-label="负责方"><p>集成组</p></td><td data-label="动作"><p>核对事务与异常恢复，再登记验收结果。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E2" href="#source-2-2" title="要求有效输入可查询结果，重复请求不重复处理。&#10;来源：虚构验收计划" aria-label="来源 2：要求有效输入可查询结果，重复请求不重复处理。">[2]</a></sup></p></td></tr></tbody></table></div><details class="fold" id="outline-3-1" data-fold><summary><span class="outline-number">3.1</span> 原示意图</summary><div class="fold-body"><figure class="report-figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3ODAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNzgwIDIwMCI+PHJlY3Qgd2lkdGg9Ijc4MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmOGZhZmMiLz48ZyBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjOTRhM2I4Ij48cmVjdCB4PSIyMCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjxyZWN0IHg9IjI5MCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjxyZWN0IHg9IjU2MCIgeT0iNTUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOTAiIHJ4PSIxMiIvPjwvZz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzE4MjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMTIwIiB5PSIxMDgiPuS4muWKoeWFpeWPozwvdGV4dD48dGV4dCB4PSIzOTAiIHk9IjEwOCI+5p2D6ZmQ5Yik5a6aPC90ZXh0Pjx0ZXh0IHg9IjY2MCIgeT0iMTA4Ij7kuJrliqHmiafooYw8L3RleHQ+PC9nPjxwYXRoIGQ9Ik0yMjAgMTAwSDI5ME00OTAgMTAwSDU2MCIgc3Ryb2tlPSIjMTc1Y2QzIiBzdHJva2Utd2lkdGg9IjMiLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzM0NDA1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjU1IiB5PSIzOCI+5Y+v5L+h6K+35rGCPC90ZXh0Pjx0ZXh0IHg9IjUyNSIgeT0iMzgiPuWFgeiuuOWQjue7p+e7rTwvdGV4dD48L2c+PC9zdmc+DQo=" alt="虚构原架构示意" tabindex="0" role="button"><figcaption>示意图用于图片交互检查，不是运行截图。<sup class="evidence-refs"><a class="evidence-ref" data-evidence="E1" href="#source-1" title="演示保留原入口、引入进程内能力的设计。&#10;来源：虚构设计稿" aria-label="来源 1：演示保留原入口、引入进程内能力的设计。">[1]</a></sup></figcaption></figure></div></details></div><aside class="section-sources" aria-label="本节来源"><h3>来源</h3><ol><li id="source-1" value="1" tabindex="-1"><div class="source-title"><a href="#source-detail-1">虚构设计稿</a></div></li><li id="source-2-2" value="2" tabindex="-1"><div class="source-title"><a href="#source-detail-2">虚构验收计划</a></div></li></ol></aside></section><section class="section" id="appendix" data-chapter="4"><h2 tabindex="-1"><span class="outline-number">4</span> 附录</h2><details class="fold" id="outline-4-1" data-fold><summary><span class="outline-number">4.1</span> 范围与背景</summary><div class="fold-body"><div class="report-meta"><p>先看接法变化，再看验收和边界；全部内容均为虚构方案。</p><div class="meta"><span>技术方案简报</span><span>生成时间：虚构示例</span><span>未运行服务，不构成业务验收</span></div></div></div></details><details class="fold" id="outline-4-2" data-fold><summary><span class="outline-number">4.2</span> 来源详情与限制</summary><div class="fold-body"><div class="table-wrap" role="region" aria-label="证据清单" tabindex="0"><table class="content-table evidence-table"><thead><tr><th scope="col">编号与证明内容</th><th scope="col">来源与原项入口</th><th scope="col">范围与限制</th></tr></thead><tbody><tr id="source-detail-1" tabindex="-1"><td data-label="编号与证明内容"><strong>[1]</strong><p>演示保留原入口、引入进程内能力的设计。</p></td><td data-label="来源与原项入口"><p>虚构设计稿</p><p>接法说明</p><p>未提供可跳转原项；请按来源与定位核对。</p></td><td data-label="范围与限制"><ul><li>源码与构建</li><li>限制：设计材料，不证明已经实现。</li></ul></td></tr><tr id="source-detail-2" tabindex="-1"><td data-label="编号与证明内容"><strong>[2]</strong><p>要求有效输入可查询结果，重复请求不重复处理。</p></td><td data-label="来源与原项入口"><p>虚构验收计划</p><p>示例没有真实测试记录。</p></td><td data-label="范围与限制"><ul><li>运行与交互</li><li>限制：计划，不是执行结果。</li></ul></td></tr></tbody></table></div></div></details><details class="fold" id="outline-4-3" data-fold><summary><span class="outline-number">4.3</span> 代号与术语原文释义</summary><div class="fold-body"><p>下划线原词可悬停或聚焦预览，点击查看完整原文、解释与出处。无脚本时跳到本表；打印保留全部释义。</p><article class="definition" id="term-detail-1"><h3>SDK · 软件开发工具包</h3><p><strong>通俗解释：</strong>这里指供原服务直接调用的能力包。</p><p><strong>适用边界：</strong>本例用词，不表示已有可发布产物。</p></article></div></details></section><footer class="print-only">处理能力怎样并入现有服务 · 虚构示例</footer></main>
 <dialog id="chapter-dialog" class="chapter-dialog" aria-labelledby="chapter-title"><div class="reader-dialog-head"><strong id="chapter-title">章节内容</strong><button data-close-dialog>关闭</button></div><div id="chapter-body" class="reader-dialog-body"></div></dialog>
 <dialog id="component-dialog" class="component-dialog" aria-label="组件职责与依据"><div class="reader-dialog-head"><strong>组件职责与依据</strong><button data-close-dialog>关闭</button></div><div class="reader-dialog-body"></div></dialog>
 <dialog id="figure-dialog" class="figure-dialog" aria-label="图片预览"><div class="reader-dialog-head"><strong>图片预览</strong><button data-zoom="out">缩小</button><button data-zoom="in">放大</button><button data-close-dialog>关闭</button></div><div class="figure-stage"><img alt=""></div></dialog>
 <dialog id="drawer" aria-label="详情与证据"><div class="drawer"><div class="drawer-head"><strong>详情与证据</strong><button class="close" id="close">关闭</button></div><div class="resize" id="resize" role="separator" tabindex="0" aria-label="调整详情宽度" aria-orientation="vertical"></div><div class="drawer-body" id="drawer-body"></div></div></dialog>
 <dialog id="term-dialog" class="term-dialog" aria-labelledby="term-dialog-title"><div class="drawer-head"><strong id="term-dialog-title">原文与释义</strong><button id="term-close">关闭释义</button></div><div class="drawer-body" id="term-dialog-body"></div></dialog>
-<div class="term-popover" id="term-popover" role="tooltip" hidden></div><div class="citation-popover" id="citation-popover" role="tooltip" hidden></div><script type="application/json" id="report-data">{"title":"处理能力怎样并入现有服务","generatedAt":"虚构示例","reportType":"brief","readingMode":"focus","subtitle":"先看接法变化，再看验收和边界；全部内容均为虚构方案。","scope":["未运行服务，不构成业务验收"],"verdict":{"label":"沿用原入口，在同一进程补上处理能力","summary":"原页面继续使用，新增处理能力包（SDK）和状态查询。[[E1]]","diagramId":"integration","next":"集成组先接通提交、处理、查询，再验无效输入和重复请求。","topics":["checks","bounds"],"progress":[{"title":"改造与验收","status":"待实施","summary":"虚构方案，所有验收待执行。","evidence":["E2"]}]},"findings":[],"evidence":[{"id":"E1","level":"SOURCE_BUILD","source":"虚构设计稿","summary":"演示保留原入口、引入进程内能力的设计。","locator":"接法说明","limitation":"设计材料，不证明已经实现。"},{"id":"E2","level":"RUNTIME_UI","source":"虚构验收计划","summary":"要求有效输入可查询结果，重复请求不重复处理。","accessNote":"示例没有真实测试记录。","limitation":"计划，不是执行结果。"}],"diagrams":[{"id":"integration","title":"接法变化","kind":"architecture","direction":"LR","note":"虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。","nodes":[{"id":"page","label":"原页面＋状态查询","beforeLabel":"原页面","shape":"process","change":"modified","column":0,"row":0},{"id":"host","label":"原服务入口","shape":"process","column":1,"row":0},{"id":"validate","label":"输入校验","shape":"process","change":"added","column":2,"row":0},{"id":"sdk","label":"任务处理","shape":"process","change":"added","column":3,"row":0},{"id":"query","label":"结果查询","shape":"process","change":"added","column":2,"row":1}],"edges":[{"from":"page","to":"host","label":"提交请求"},{"from":"host","to":"validate","label":"校验输入","change":"added"},{"from":"validate","to":"sdk","label":"合法则处理","change":"added"},{"from":"host","to":"query","label":"按编号查询","change":"added"}],"groups":[{"id":"host-process","label":"同一服务进程","nodes":["host","validate","sdk","query"]}],"evidence":["E1"]},{"id":"acceptance","title":"成功与拒绝都要验证","kind":"flow","direction":"TB","note":"待执行的验收计划；箭头文字说明分支，不执行业务。","nodes":[{"id":"start","label":"开始","shape":"terminator","column":0,"row":0},{"id":"input","label":"提交输入","shape":"data","column":0,"row":1},{"id":"valid","label":"输入有效？","shape":"decision","column":0,"row":2},{"id":"save","label":"记录唯一结果","shape":"store","column":0,"row":3},{"id":"reject","label":"拒绝并提示原因","shape":"process","column":1,"row":2},{"id":"end","label":"可查询结果","shape":"terminator","column":0,"row":4}],"edges":[{"from":"start","to":"input","label":"开始提交"},{"from":"input","to":"valid","label":"校验输入"},{"from":"valid","to":"save","label":"是：去重处理"},{"from":"valid","to":"reject","label":"否：拒绝","style":"dashed"},{"from":"save","to":"end","label":"返回编号"}],"evidence":["E2"]}],"sections":[{"id":"checks","title":"验收","subtitle":"怎样确认结果可信？","summary":"核对成功、拒绝和重复请求，保留同一编号。[[E2]]","kind":"diagram","diagramId":"acceptance"},{"id":"bounds","title":"边界","subtitle":"哪些内容仍需补齐？","summary":"SDK 只负责处理能力，宿主仍负责入口与数据归属。[[E1]]","kind":"table","columns":["负责方","动作"],"rows":[["宿主","校验入口、关联请求与结果。"],["集成组","核对事务与异常恢复，再登记验收结果。[[E2]]"]],"folds":[{"title":"原示意图","kind":"figure","figure":{"src":"assets/architecture.svg","alt":"虚构原架构示意","caption":"示意图用于图片交互检查，不是运行截图。","evidence":["E1"]}}]}],"glossary":[{"term":"SDK","full":"软件开发工具包","explanation":"这里指供原服务直接调用的能力包。","aliases":["能力包"],"scopeNote":"本例用词，不表示已有可发布产物。"}],"highlights":[{"label":"先验什么","value":"成功、拒绝、重复请求","target":"checks"},{"label":"范围","value":"虚构方案，尚待实施","target":"bounds"}]}</script><script>'use strict';
+<dialog id="detail-drawer" class="detail-drawer" aria-labelledby="detail-drawer-title"><div class="drawer detail-drawer-inner"><div class="drawer-head"><div class="detail-drawer-heading"><h3 id="detail-drawer-title">条目详情</h3></div><button type="button" class="close" id="detail-drawer-close">关闭 Esc</button></div><div class="drawer-body detail-drawer-body" id="detail-drawer-body"></div></div></dialog>
+<div class="term-popover" id="term-popover" role="tooltip" hidden></div><div class="citation-popover" id="citation-popover" role="tooltip" hidden></div><div class="detail-popover" id="detail-popover" role="tooltip" hidden></div><script type="application/json" id="report-data">{"title":"处理能力怎样并入现有服务","generatedAt":"虚构示例","reportType":"brief","readingMode":"focus","subtitle":"先看接法变化，再看验收和边界；全部内容均为虚构方案。","scope":["未运行服务，不构成业务验收"],"verdict":{"label":"沿用原入口，在同一进程补上处理能力","summary":"原页面继续使用，新增处理能力包（SDK）和状态查询。[[E1]]","diagramId":"integration","next":"集成组先接通提交、处理、查询，再验无效输入和重复请求。","topics":["checks","bounds"],"progress":[{"title":"改造与验收","status":"待实施","summary":"虚构方案，所有验收待执行。","evidence":["E2"]}]},"findings":[],"evidence":[{"id":"E1","level":"SOURCE_BUILD","source":"虚构设计稿","summary":"演示保留原入口、引入进程内能力的设计。","locator":"接法说明","limitation":"设计材料，不证明已经实现。"},{"id":"E2","level":"RUNTIME_UI","source":"虚构验收计划","summary":"要求有效输入可查询结果，重复请求不重复处理。","accessNote":"示例没有真实测试记录。","limitation":"计划，不是执行结果。"}],"diagrams":[{"id":"integration","title":"接法变化","kind":"architecture","direction":"LR","note":"虚构对比：改前只展示提交入口，后续处理和返回未展开；改后展示待实施的校验、处理与查询职责。","nodes":[{"id":"page","label":"原页面＋状态查询","beforeLabel":"原页面","shape":"process","change":"modified","column":0,"row":0},{"id":"host","label":"原服务入口","shape":"process","column":1,"row":0},{"id":"validate","label":"输入校验","shape":"process","change":"added","column":2,"row":0},{"id":"sdk","label":"任务处理","shape":"process","change":"added","column":3,"row":0},{"id":"query","label":"结果查询","shape":"process","change":"added","column":2,"row":1}],"edges":[{"from":"page","to":"host","label":"提交请求"},{"from":"host","to":"validate","label":"校验输入","change":"added"},{"from":"validate","to":"sdk","label":"合法则处理","change":"added"},{"from":"host","to":"query","label":"按编号查询","change":"added"}],"groups":[{"id":"host-process","label":"同一服务进程","nodes":["host","validate","sdk","query"]}],"evidence":["E1"]},{"id":"acceptance","title":"成功与拒绝都要验证","kind":"flow","direction":"TB","note":"待执行的验收计划；箭头文字说明分支，不执行业务。","nodes":[{"id":"start","label":"开始","shape":"terminator","column":0,"row":0},{"id":"input","label":"提交输入","shape":"data","column":0,"row":1},{"id":"valid","label":"输入有效？","shape":"decision","column":0,"row":2},{"id":"save","label":"记录唯一结果","shape":"store","column":0,"row":3},{"id":"reject","label":"拒绝并提示原因","shape":"process","column":1,"row":2},{"id":"end","label":"可查询结果","shape":"terminator","column":0,"row":4}],"edges":[{"from":"start","to":"input","label":"开始提交"},{"from":"input","to":"valid","label":"校验输入"},{"from":"valid","to":"save","label":"是：去重处理"},{"from":"valid","to":"reject","label":"否：拒绝","style":"dashed"},{"from":"save","to":"end","label":"返回编号"}],"evidence":["E2"]}],"sections":[{"id":"checks","title":"验收","subtitle":"怎样确认结果可信？","summary":"核对成功、拒绝和重复请求，保留同一编号。[[E2]]","kind":"diagram","diagramId":"acceptance"},{"id":"bounds","title":"边界","subtitle":"哪些内容仍需补齐？","summary":"SDK 只负责处理能力，宿主仍负责入口与数据归属。[[E1]]","kind":"table","columns":["负责方","动作"],"rows":[["宿主","校验入口、关联请求与结果。"],["集成组","核对事务与异常恢复，再登记验收结果。[[E2]]"]],"folds":[{"title":"原示意图","kind":"figure","figure":{"src":"assets/architecture.svg","alt":"虚构原架构示意","caption":"示意图用于图片交互检查，不是运行截图。","evidence":["E1"]}}]}],"glossary":[{"term":"SDK","full":"软件开发工具包","explanation":"这里指供原服务直接调用的能力包。","aliases":["能力包"],"scopeNote":"本例用词，不表示已有可发布产物。"}],"highlights":[{"label":"先验什么","value":"成功、拒绝、重复请求","target":"checks"},{"label":"范围","value":"虚构方案，尚待实施","target":"bounds"}]}</script><script>'use strict';
 const data = JSON.parse(document.getElementById('report-data').textContent);
 const $ = selector => document.querySelector(selector);
 const drawer = $('#drawer');
@@ -669,7 +1637,7 @@ addEventListener('afterprint', () => { foldState?.forEach(([element, open]) => {
   addEventListener('resize', hideCitation);
   addEventListener('scroll', hideCitation, true);
   document.addEventListener('click', event => { if (event.target.closest?.('.evidence-ref')) hideCitation(); });
-  if (model.readingMode === 'continuous') return;
+  if ((model.readingMode || 'tabs') !== 'focus') return;
 
   function positionHeadingNote(note) {
     const button = note.querySelector('.heading-help'), tip = note.querySelector('.heading-tooltip');
@@ -807,5 +1775,417 @@ addEventListener('afterprint', () => { foldState?.forEach(([element, open]) => {
     if ('ResizeObserver' in window) new ResizeObserver(() => measure(diagram)).observe(diagram);
   });
   window.addEventListener('resize', () => document.querySelectorAll('[data-change-diagram]').forEach(measure));
+})();
+
+(() => {
+  'use strict';
+  const model = JSON.parse(document.getElementById('report-data').textContent);
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const storageKey = 'evidence-report-theme:' + location.pathname;
+  const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+  let explicitTheme = null;
+
+  function resolveTheme(mode) {
+    if (mode === 'dark' || mode === 'light') return mode;
+    return darkQuery && darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(mode, persist = false) {
+    const actual = resolveTheme(mode);
+    root.dataset.theme = actual;
+    if (themeBtn) {
+      const compact = themeBtn.classList.contains('theme-toggle-mini');
+      themeBtn.textContent = compact ? (actual === 'dark' ? '亮色' : '暗色') : (actual === 'dark' ? '切至亮色' : '切至暗色');
+      themeBtn.setAttribute('aria-pressed', String(actual === 'dark'));
+    }
+    if (persist) {
+      explicitTheme = actual;
+      try { sessionStorage.setItem(storageKey, actual); } catch {}
+    }
+  }
+
+  const params = new URLSearchParams(location.search);
+  const urlTheme = params.get('theme');
+  let savedTheme = null;
+  try { savedTheme = sessionStorage.getItem(storageKey); } catch {}
+  if (urlTheme === 'dark' || urlTheme === 'light') {
+    explicitTheme = urlTheme;
+    applyTheme(urlTheme);
+  } else if (savedTheme === 'dark' || savedTheme === 'light') {
+    explicitTheme = savedTheme;
+    applyTheme(savedTheme);
+  } else {
+    const defTheme = root.dataset.themeDefault || 'auto';
+    if (defTheme === 'dark' || defTheme === 'light') explicitTheme = defTheme;
+    applyTheme(defTheme);
+  }
+
+  darkQuery?.addEventListener?.('change', () => {
+    if (!explicitTheme && (root.dataset.themeDefault || 'auto') === 'auto') applyTheme('auto');
+  });
+  themeBtn?.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+
+  const detailMap = new Map((model.details || []).map(item => [item.id, item]));
+  const evidenceMap = new Map((model.evidence || []).map((item, idx) => [item.id, { item, num: idx + 1 }]));
+  const popover = document.getElementById('detail-popover');
+  const detailDrawer = document.getElementById('detail-drawer');
+  const detailTitle = document.getElementById('detail-drawer-title');
+  const detailBody = document.getElementById('detail-drawer-body');
+  const detailClose = document.getElementById('detail-drawer-close');
+  let activePopoverTrigger = null;
+  let lastDrawerTrigger = null;
+
+  function hidePopover() {
+    if (!popover) return;
+    popover.classList.remove('is-visible');
+    popover.hidden = true;
+    if (activePopoverTrigger) {
+      activePopoverTrigger.removeAttribute('aria-describedby');
+      if (activePopoverTrigger.dataset.nativeTitle && !activePopoverTrigger.hasAttribute('title')) {
+        activePopoverTrigger.setAttribute('title', activePopoverTrigger.dataset.nativeTitle);
+      }
+      activePopoverTrigger = null;
+    }
+  }
+
+  function positionPopover(el) {
+    const r = el.getBoundingClientRect();
+    const box = popover.getBoundingClientRect();
+    const left = Math.max(10, Math.min(window.innerWidth - box.width - 10, r.left));
+    const top = r.bottom + 8 + box.height <= window.innerHeight - 10
+      ? r.bottom + 8
+      : Math.max(10, r.top - box.height - 8);
+    popover.style.left = left + 'px';
+    popover.style.top = top + 'px';
+  }
+
+  function showPopover(el) {
+    if (!popover) return;
+    const detail = detailMap.get(el.dataset.detail);
+    if (!detail) return;
+    const parent = el.closest('dialog') || document.body;
+    if (popover.parentElement !== parent) parent.append(popover);
+    if (el.hasAttribute('title')) {
+      el.dataset.nativeTitle = el.getAttribute('title');
+      el.removeAttribute('title');
+    }
+    const nodes = [];
+    const head = document.createElement('div');
+    head.className = 'pop-head';
+    const titleEl = document.createElement('strong');
+    titleEl.textContent = detail.title;
+    head.append(titleEl);
+    if (detail.tag) {
+      const tagEl = document.createElement('span');
+      tagEl.className = 'pop-tag';
+      tagEl.textContent = detail.tag;
+      head.append(tagEl);
+    }
+    nodes.push(head);
+    if (detail.summary) {
+      const sumEl = document.createElement('p');
+      sumEl.className = 'pop-summary';
+      sumEl.textContent = detail.summary;
+      nodes.push(sumEl);
+    }
+    for (const row of (detail.rows || []).slice(0, 3)) {
+      const line = document.createElement('div');
+      line.className = 'pop-line';
+      const label = document.createElement('b');
+      label.textContent = row.label + '：';
+      line.append(label, document.createTextNode(row.value));
+      nodes.push(line);
+    }
+    const foot = document.createElement('div');
+    foot.className = 'pop-foot';
+    foot.textContent = el.dataset.jump ? '点击直达关联页签 →' : '点击打开右侧详情抽屉 →';
+    nodes.push(foot);
+    popover.replaceChildren(...nodes);
+    if (activePopoverTrigger && activePopoverTrigger !== el) activePopoverTrigger.removeAttribute('aria-describedby');
+    activePopoverTrigger = el;
+    el.setAttribute('aria-describedby', 'detail-popover');
+    popover.hidden = false;
+    popover.classList.add('is-visible');
+    positionPopover(el);
+  }
+
+  const isTabs = document.body.dataset.readingMode === 'tabs';
+  const tabs = [...document.querySelectorAll('#report-tabs [role="tab"]')];
+  const panels = [...document.querySelectorAll('#report-main > .tab-panel')];
+  const decodeHash = h => { try { return decodeURIComponent(h.replace(/^#/, '')); } catch { return ''; } };
+
+  function activateTab(rawId, { push = false, focus = false, scroll = false } = {}) {
+    if (!isTabs || !panels.length) return false;
+    const id = decodeHash(rawId || 'overview');
+    const target = document.getElementById(id) || panels[0];
+    const panel = target.closest('#report-main > .tab-panel') || panels.find(p => p.id === id) || panels[0];
+    if (!panel) return false;
+    hidePopover();
+    document.dispatchEvent(new Event('report-panelchange'));
+    for (const t of tabs) t.setAttribute('aria-selected', String(t.dataset.tab === panel.id));
+    for (const p of panels) {
+      const active = p === panel;
+      p.hidden = !active;
+      p.classList.toggle('tab-anim', active);
+    }
+    if (target.tagName === 'DETAILS') target.open = true;
+    for (let parent = target.parentElement; parent && parent !== panel; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+    const newHash = '#' + (target.id || panel.id);
+    if (push && location.hash !== newHash) history.pushState(null, '', newHash);
+    requestAnimationFrame(() => {
+      if (scroll) {
+        if (target === panel) window.scrollTo({ top: 0, behavior: 'instant' });
+        else target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      if (focus) {
+        const dest = target === panel ? panel.querySelector('h2') : target;
+        if (dest) {
+          if (!dest.hasAttribute('tabindex')) dest.setAttribute('tabindex', '-1');
+          dest.focus({ preventScroll: true });
+        }
+      }
+    });
+    return true;
+  }
+
+  function openDrawer(detailId, trigger = null) {
+    const detail = detailMap.get(detailId);
+    if (!detail || !detailDrawer) return;
+    lastDrawerTrigger = trigger;
+    hidePopover();
+    detailTitle.textContent = detail.title;
+    const items = [];
+    if (detail.tag) {
+      const tag = document.createElement('span');
+      tag.className = 'pill-badge tone-' + (detail.tone || 'primary');
+      tag.style.width = 'fit-content';
+      tag.textContent = detail.tag;
+      items.push(tag);
+    }
+    if (detail.summary) {
+      const sum = document.createElement('p');
+      sum.className = 'detail-drawer-summary';
+      sum.textContent = detail.summary;
+      items.push(sum);
+    }
+    for (const row of detail.rows || []) {
+      const card = document.createElement('div');
+      card.className = 'd-card tone-' + (row.tone || 'muted');
+      const lbl = document.createElement('div');
+      lbl.className = 'd-label';
+      lbl.textContent = row.label;
+      const val = document.createElement('div');
+      val.textContent = row.value;
+      card.append(lbl, val);
+      items.push(card);
+    }
+    for (const para of detail.paragraphs || []) {
+      const p = document.createElement('p');
+      p.style.margin = '0';
+      p.textContent = para;
+      items.push(p);
+    }
+    if ((detail.bullets || []).length) {
+      const ul = document.createElement('ul');
+      ul.style.margin = '0';
+      ul.style.paddingLeft = '18px';
+      for (const b of detail.bullets) {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.append(li);
+      }
+      items.push(ul);
+    }
+    for (const refId of detail.evidence || []) {
+      const found = evidenceMap.get(refId);
+      if (!found) continue;
+      const ev = found.item;
+      const box = document.createElement('div');
+      box.className = 'd-evidence';
+      const head = document.createElement('strong');
+      head.textContent = `依据 [${found.num}] · ${ev.source}`;
+      const body = document.createElement('div');
+      body.textContent = ev.summary;
+      box.append(head, body);
+      if (ev.locator || ev.limitation) {
+        const meta = document.createElement('small');
+        meta.textContent = [ev.locator ? '定位：' + ev.locator : '', ev.limitation ? '限制：' + ev.limitation : ''].filter(Boolean).join(' · ');
+        box.append(meta);
+      }
+      if (ev.href) {
+        const a = document.createElement('a');
+        a.href = ev.href;
+        if (/^https?:/i.test(ev.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.textContent = '打开原项材料 →';
+        box.append(a);
+      }
+      items.push(box);
+    }
+    for (const link of detail.links || []) {
+      const a = document.createElement('a');
+      a.className = 'item-detail-link';
+      a.href = link.href;
+      if (/^https?:/i.test(link.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.textContent = link.label + ' →';
+      items.push(a);
+    }
+    if (detail.target) {
+      const jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'btn';
+      jumpBtn.textContent = '跳转关联章节 →';
+      jumpBtn.addEventListener('click', () => {
+        detailDrawer.close();
+        if (isTabs) activateTab(detail.target, { push: true, focus: true, scroll: true });
+        else document.getElementById(detail.target)?.scrollIntoView({ behavior: 'smooth' });
+      });
+      items.push(jumpBtn);
+    }
+    detailBody.replaceChildren(...items);
+    if (!detailDrawer.open) detailDrawer.showModal();
+    detailClose?.focus();
+  }
+
+  function closeDrawer() {
+    if (detailDrawer?.open) detailDrawer.close();
+  }
+
+  detailClose?.addEventListener('click', closeDrawer);
+  detailDrawer?.addEventListener('click', e => {
+    if (e.target === detailDrawer) {
+      const r = detailDrawer.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDrawer();
+    }
+  });
+  detailDrawer?.addEventListener('close', () => {
+    hidePopover();
+    lastDrawerTrigger?.focus?.({ preventScroll: true });
+    lastDrawerTrigger = null;
+  });
+
+  if (isTabs) {
+    document.addEventListener('click', e => {
+      const tabBtn = e.target.closest?.('#report-tabs [role="tab"]');
+      if (tabBtn) {
+        activateTab(tabBtn.dataset.tab, { push: true, focus: true, scroll: false });
+        return;
+      }
+      const jumpTrigger = e.target.closest?.('[data-jump]');
+      if (jumpTrigger && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        activateTab(jumpTrigger.dataset.jump, { push: true, focus: true, scroll: true });
+        return;
+      }
+      const link = e.target.closest?.('a[href^="#"]');
+      if (!link || link.classList.contains('term') || link.hasAttribute('data-detail') || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const destId = decodeHash(link.getAttribute('href') || '');
+      const destEl = document.getElementById(destId);
+      if (!destEl?.closest('#report-main > .tab-panel')) return;
+      e.preventDefault();
+      link.closest('dialog[open]')?.close();
+      activateTab(destId, { push: true, focus: true, scroll: true });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { hidePopover(); return; }
+      if (e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const inTabList = e.target.closest?.('#report-tabs');
+      if (!inTabList && !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const idx = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      if (idx < 0 || !tabs.length) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      activateTab(tabs[next].dataset.tab, { push: true, focus: true, scroll: false });
+      tabs[next].focus();
+    });
+
+    const restoreTab = () => activateTab(location.hash || '#overview', { focus: true, scroll: !!location.hash });
+    addEventListener('popstate', restoreTab);
+    addEventListener('hashchange', restoreTab);
+    activateTab(location.hash || '#overview', { scroll: !!location.hash });
+    root.classList.add('tabs-ready');
+  }
+
+  for (const evName of ['mouseover', 'focusin']) {
+    document.addEventListener(evName, e => {
+      const t = e.target.closest?.('[data-detail]');
+      if (t) showPopover(t);
+    });
+  }
+  for (const evName of ['mouseout', 'focusout']) {
+    document.addEventListener(evName, e => {
+      const t = e.target.closest?.('[data-detail]');
+      if (t && !t.contains(e.relatedTarget)) hidePopover();
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hidePopover();
+    const target = e.target.closest?.('[data-detail]:not(a), [data-jump]:not(a)');
+    if (target && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+  });
+  document.addEventListener('scroll', () => {
+    if (!activePopoverTrigger || popover.hidden) return;
+    const rect = activePopoverTrigger.getBoundingClientRect();
+    const visible = activePopoverTrigger.isConnected && rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    if (visible && (activePopoverTrigger.matches(':hover') || document.activeElement === activePopoverTrigger)) {
+      positionPopover(activePopoverTrigger);
+    } else {
+      hidePopover();
+    }
+  }, true);
+  addEventListener('resize', hidePopover);
+  document.addEventListener('report-panelchange', hidePopover);
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest?.('[data-detail]');
+    if (t && !t.hasAttribute('data-jump') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      openDrawer(t.dataset.detail, t);
+      return;
+    }
+    const filterBtn = e.target.closest?.('.sub-btn[data-filter-value]');
+    if (filterBtn) {
+      const sec = filterBtn.closest('.section') || document;
+      const val = filterBtn.dataset.filterValue;
+      sec.querySelectorAll('.sub-btn[data-filter-value]').forEach(b => {
+        const selected = b === filterBtn;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-pressed', String(selected));
+      });
+      sec.querySelectorAll('[data-filter-tag]').forEach(card => {
+        card.hidden = !!val && card.dataset.filterTag !== val;
+      });
+      return;
+    }
+    const copyBtn = e.target.closest?.('[data-copy-target]');
+    if (copyBtn) {
+      const src = document.getElementById(copyBtn.dataset.copyTarget);
+      const text = src?.textContent?.trim() || '';
+      const orig = copyBtn.dataset.copyLabel || '复制内容';
+      const done = () => {
+        copyBtn.textContent = '已复制 ✓';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => { copyBtn.textContent = '请手动选中复制'; });
+      } else {
+        copyBtn.textContent = '请手动选中复制';
+      }
+    }
+  });
+
+  const openId = params.get('open');
+  if (openId && detailMap.has(openId)) {
+    openDrawer(openId);
+  }
 })();
 </script></body></html>

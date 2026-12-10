@@ -4,90 +4,100 @@
 
 [English](README.md) · [示例成品](#你会看到什么) · [快速体验](#快速体验) · [安装](#安装) · [使用手册](#使用手册) · [更新记录](CHANGELOG.md) · [贡献](CONTRIBUTING.md) · [支持](SUPPORT.md) · [安全](SECURITY.md)
 
-> **先让团队看懂结论，需要追问时，每个重要判断都有出处。**
+> **报告是给人看的——15 秒看清重点，三层渐进披露，每个重要判断都有可核对出处。**
 
-`evidence-html-report` 是一个 Codex Skill，适合把技术评估、审计复盘和团队交接做成一份离线 HTML。作者需要准备设计、测试记录或其他材料；读者只需要浏览器就能看结论、按主题展开详情和核对依据。
+`evidence-html-report` 是一个 Codex Skill，用来把技术评估、分阶段方案、审计复盘和团队交接做成**高对比、易扫读的离线单文件 HTML**。默认启用 `readingMode: "tabs"` 现代布局（顶栏＋常驻决策 KPI＋横排多 Tab＋暗/亮主题一键切换＋同源演进矩阵＋悬停气泡＋点击右侧详情抽屉），彻底告别白底长段落堆砌；同时 100% 兼容历史 `focus`（左侧短目录）与 `continuous`（连续滚动）报告。
 
 <!-- icarus-release-fact: dynamic -->
-安装包与校验文件见 [GitHub 最新正式版](https://github.com/boomkalakasha/evidence-html-report-skill/releases/latest)和[发布记录](https://github.com/boomkalakasha/evidence-html-report-skill/releases)。团队要固定版本时，从发布记录下载指定版本的 ZIP 和 `SHA256SUMS.txt`。
+安装包与校验文件见 [GitHub 最新正式版](https://github.com/boomkalakasha/evidence-html-report-skill/releases/latest)和[发布记录](https://github.com/boomkalakasha/evidence-html-report-skill/releases)。团队需要固定版本时，从发布记录下载对应版本的 ZIP 与 `SHA256SUMS.txt`。
 
 ## 一览
 
 | 你想做什么 | Skill 怎样帮你 | 你会得到什么 |
 | --- | --- | --- |
-| 让评审决定一个接入方案 | 先讲推荐做法，再用变化图说明范围、接口和职责 | 能对照改前、变更、改后的方案报告（[输入样例](examples/focus-changes.json)） |
-| 复盘一次发布准备 | 按问题整理状态、影响、依据和责任 | 可以筛选并逐项展开的核验报告（[输入样例](examples/audit.json)） |
-| 把任务交给另一组人员 | 按主题写清现状、分工、工作顺序和验收 | 接手人能照着做的交接报告（[输入样例](examples/reading-layout.json)） |
+| 汇报或评审分阶段架构演进 | 用同源三列矩阵对齐能力、色标区分新增／升级／沿用／预留，细节下沉到悬停气泡与抽屉 | 含决策 KPI、暗亮双主题切换、双主题 SVG 与渐进抽屉的现代多 Tab 报告（[输入样例](examples/modern-tabs-matrix.json)） |
+| 让评审决定一个接入方案（侧栏模式） | 先讲推荐做法，再用三态变化图说明范围、接口与职责 | 可对照改前、变更、改后的侧栏方案报告（[输入样例](examples/focus-changes.json)） |
+| 复盘一次发布准备 | 按问题整理状态、影响、依据与责任 | 支持搜索、筛选与逐项展开的核验报告（[输入样例](examples/audit.json)） |
+| 把任务交给另一组人员 | 按主题写清现状、分工、工作顺序与验收 | 接手人可直接执行的交接报告（[输入样例](examples/reading-layout.json)） |
 
-一段话或一个小表已经能讲清楚时，直接用 Markdown 就够了。这个 Skill 更适合一部分读者只看结论，另一部分读者需要核对细节的情况。
+一两句话或一张小表就能讲清楚时，直接用 Markdown 即可。这个 Skill 更适合决策者需要一眼看懂大局、执行与评审人员需要悬停看边界或点击查原文的场景。
 
 ## 快速体验
 
-想先看成品，可以[下载示例 ZIP](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/focus-changes-demo.zip)，解压后用浏览器打开其中的 `focus-changes.html`，无需 Python。这是离线文件，当前没有托管的在线演示页。
+想先体验交互效果，可以[下载现代多 Tab 示例 ZIP](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/modern-tabs-matrix-demo.zip)，解压后直接用浏览器打开 `modern-tabs-matrix.html`（也可对比体验侧栏样例 [focus-changes-demo.zip](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/focus-changes-demo.zip)）。阅读无需安装 Python，全程零外部请求、完全离线运行。
 
-自己生成时，下载正式版 ZIP 并解压。进入含 `SKILL.md` 的 `evidence-html-report/` 目录，用 Python 3 运行下面的命令；这一步无需安装 Codex，也不需要额外的 Python 依赖。
+自己生成时，下载并解压正式版 ZIP，进入含 `SKILL.md` 的 `evidence-html-report/` 目录，用 Python 3 运行（无需额外第三方依赖）：
 
 ```text
-python scripts/build_report.py --strict examples/focus-changes.json output-focus.html
+python scripts/build_report.py --strict examples/modern-tabs-matrix.json output-modern.html
 ```
 
-用浏览器打开 `output-focus.html`。左栏会显示四个主题；在「核心结论」切换变化图，再点一句判断旁的编号。没有外部原件链接时，来源会指向报告附录。
+打开 `output-modern.html`：顶部用横排药丸 Tab 切换范围（支持键盘 `←` / `→`），右上角一键切换 **暗色 / 亮色** 主题；切到「**演进矩阵**」页签，鼠标悬停任意胶囊即可就地弹出第二层摘要气泡，点击滑出第三层右侧详情抽屉查看痛点、边界与关联依据。
 
 ## 你会看到什么
 
-[下载交互示例 ZIP](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/focus-changes-demo.zip) · [查看可编辑的 JSON 输入](examples/focus-changes.json)
+[下载现代多 Tab 示例 ZIP](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/modern-tabs-matrix-demo.zip) · [查看可编辑 JSON 输入](examples/modern-tabs-matrix.json) · [旧版侧栏示例 ZIP](https://github.com/boomkalakasha/evidence-html-report-skill/raw/refs/heads/main/examples/focus-changes-demo.zip)
 
-![公开示例报告：主题目录、核心结论、接法变化图和来源入口](docs/images/report-preview.png)
+![暗色总览视图：顶栏主题切换、常驻 KPI 卡带、横排多 Tab 与双主题 SVG 架构对比图](docs/images/report-preview.png)
 
-HTML 与截图展示的是同一份虚构接入方案，由 v1.9.0 生成器生成。打开成品后，切换左侧主题、对照「改前／变更／改后」，再沿数字角标查到附录中的依据。图中的「待实施」是样例状态，没有暗示改造或验收已完成。
+![亮色演进矩阵视图：三列同源能力对齐、语义色标区分与第二层悬停轻量气泡](docs/images/report-matrix-preview.png)
 
-- **给读者：** 一份可离线打开的 HTML。图、主题说明和已内嵌的图片都在文件里。可以打印完整报告；禁用 JavaScript 时正文仍可连续阅读。
-- **给作者：** 建议同时保留输入 JSON，方便修订和重生成。原材料可单独归档，报告只保留读者有权限访问的入口或出处说明。
+两张截图均由 v2.0.0 生成器渲染自虚构样例「开放网关平台 v3 分阶段演进评估与交付方案」。同源矩阵将相同能力固定在同一位置，只用色彩与边框表达各阶段状态；长段解释从主屏移出，按“首屏概要 → Hover 气泡 → Click 抽屉”三层按需获取。图中「待实施 / 压测待执行」均为样例状态标示，如实保留未验证边界。
+
+- **给读者：** 一份单文件离线 HTML（0 外部 CDN／字体／脚本），暗亮主题一键切换；点击「打印 / PDF」自动转为白底高对比纸张版并展开全部页签、折叠明细与矩阵文字状态标；禁用 JavaScript 仍可按静态目录与附录完整阅读。
+- **给作者：** 保留输入 JSON 即可随时修订重生成。内置基于 STE-zh 与平实中文原则的非阻塞 `readability_warnings`，当摘要过长、长句过多、“的”字连用、角标过密或出现“综上所述／全面赋能”等空转套话时主动提醒，同时不破坏旧 JSON 兼容。
 
 ## 安装
 
-1. 下载并解压正式版 ZIP。需要核对下载时，把 `SHA256SUMS.txt` 中的值与 `Get-FileHash <安装包> -Algorithm SHA256` 或 `sha256sum <安装包>` 的结果比较。
-2. 把含 `SKILL.md` 的整个 `evidence-html-report/` 放进 Codex 技能目录。只用于一个项目时放到项目的 `.agents/skills/`；供当前用户多个项目使用时放到 `~/.agents/skills/`。在 `~/.codex/skills/` 已有可用安装的用户，更新原目录即可。
-3. 在能读取报告材料的项目中打开新会话，输入 `$evidence-html-report` 选择 Skill。生成 HTML 的环境需要能运行 Python 3。其他宿主可参考 [`SKILL.md`](SKILL.md)，需自行验证加载和执行方式。
+1. 下载并解压正式版 ZIP。校验包体可用 `Get-FileHash <安装包> -Algorithm SHA256` 或 `sha256sum <安装包>` 对照 `SHA256SUMS.txt`。
+2. 把含 `SKILL.md` 的完整 `evidence-html-report/` 目录放入 Codex 技能目录：单项目放到 `.agents/skills/`；当前用户通用放到 `~/.agents/skills/`（若原已安装至 `~/.codex/skills/`，同步覆盖更新即可）。
+3. 在能访问材料的项目打开新会话，调用 `$evidence-html-report`。生成端仅需 Python 3；其他宿主请从 [`SKILL.md`](SKILL.md) 开始并确认加载与脚本执行正常。
 
-升级前备份现有目录及自定义文件；升级后用快速体验确认。需回退时恢复备份或安装上一版 ZIP；卸载时移除该 Skill 目录并打开新会话。生成的报告和 JSON 请另存，不要放在待替换的安装目录里。
+升级前备份原目录及自定义配置；升级后跑一次快速体验确认。如需回退，恢复备份或解压上一版本 ZIP 即可。
 
 ## 使用手册
 
-### 用 Codex 从材料写报告
+### 用 Codex 从材料生成报告
 
-先告诉 Codex **给谁看、要判断什么、有哪些材料支持判断**。例如：
+先明确告诉 Codex **给谁看、要做什么决定、有哪些依据可用**。例如：
 
-> 用 $evidence-html-report，根据这份设计稿和本地测试记录，为评审组做一份接入方案报告。先给推荐做法和最大限制，再用图说明改前与改后，按主题写职责和验收。区分本地已测、尚未验收和待实施，给重要判断附上具体出处。输出离线 HTML，并保留可重生成的 JSON。
+> 用 $evidence-html-report 把这份分阶段架构方案与本地记录整理成离线 HTML：顶部保留 4 个关键 KPI 与暗/亮主题切换，横排多 Tab 组织重点，演进部分做同源多列矩阵＋悬停气泡＋右侧抽屉，用平实短句说清结论和未压测边界，并附上可追查出处。
 
-打开成品后，挑一个关键判断，沿编号查到原项或附录。再核对是否把待实施写成了已完成，或把局部测试当成正式验收。转发前确认对方能访问所链接的材料；不能分享原件时说明定位和访问限制。
+分享前请顺手验证一条关键路径：从 KPI 或矩阵胶囊悬停看边界 → 点击打开右侧抽屉 → 查到对应来源与限定条件；同时确认没有把静态评审或局部单测写成“生产已上线”。
 
-### 从 JSON 生成和更新
+### 通过 JSON 自主定制与生成
 
-1. 复制一个[样例](examples/)，以 UTF-8 保存。用 `verdict` 写总判断和关键限制；用 `sections` 按读者要了解的问题拆主题。
-2. 在 `evidence` 登记出处、定位和限制。来源 ID 如果是 `E1`，就在对应判断之后写 `[[E1]]`。同一来源可在多个章节复用。
-3. 用快速体验中的命令，把样例路径改成你的 JSON，输出到新的 HTML 文件名。`--strict` 会拒绝未识别的字段。需要图、表格、折叠或下划线释义时，查[内容模型](references/content-model.md)和[图解模型](references/diagram-model.md)。
+1. 以 UTF-8 复制 [modern-tabs-matrix.json](examples/modern-tabs-matrix.json) 等 [样例](examples/)。
+2. 用 `metrics[]` 和 `verdict` 写清首屏决策，用 `kind: "matrix"` 对齐阶段演进，把痛点、前置条件和验收要点写进 `details[]` 并通过 `detailId` 绑定；用 `filters`＋`blocks` 组合卡片与折叠明细。
+3. 在 `evidence[]` 登记出处与限制，通过 `[[E1]]` 或 `details[].evidence` 引用。交付前加上 `--strict` 运行，拦截未识别字段。详细语法见[内容模型](references/content-model.md)、[组织原则](references/report-design.md)与[图解模型](references/diagram-model.md)。
 
 ### 常见问题
 
-- **HTML 能离线打开，为什么原材料链接打不开？** 正文和已内嵌图片在 HTML 内，外部文件和网页不一定在。分享前核对网络、路径和权限，不要把凭据或不能分享的资料写进报告。
-- **生成通过，等于结论得到验证吗？** 不等于。生成器可以验证字段、引用和已登记结果节点，仍须有人核对事实、前后图是否可比，以及证据能支持到哪一步。
-- **可以连续滚动或完整打印吗？** 默认用目录切换主题；可设 `readingMode: "continuous"` 保留连续阅读。点击「打印完整报告」会打印各主题和已登记的详情，不受当前页限制。
+- **历史 v1.x 的 JSON 还能直接生成吗？** 完全兼容，无需改字段即可直接用 `tabs` 外壳打开，也可以显式指定 `readingMode: "focus"`（左侧短目录）或 `"continuous"`（连续正文）；暗/亮主题切换按钮在三种模式下均已支持。
+- **`--strict` 通过等于结论一定正确吗？** 不等于。严格模式只验证字段类型、证据／详情引用完整性与声明结果节点可见性，并给出平实中文提醒；内容事实和证据证明范围仍需人眼复核。
+- **手机 390 px、无脚本和打印表现如何？** 屏幕 ≤ 900 px 时演进矩阵自动按阶段纵向堆叠并补充列标题；≤ 620 px 自动隐藏桌面快捷键提示、卡片收敛为单列，保证全程零横向溢出。禁用 JS 时展示全部页签，胶囊链接直达附录 `#details-inventory`；打印自动展开全部页签与折叠块并保留文字状态标。
 
 ## 项目结构与验证
 
 | 路径 | 用途 |
 | --- | --- |
-| [`SKILL.md`](SKILL.md)、[`references/`](references/) | 写作规则、内容与图解模型 |
-| [`examples/`](examples/) | 可重跑的虚构输入及可下载的 HTML 成品 |
-| [`scripts/build_report.py`](scripts/build_report.py)、[`assets/`](assets/) | 本地生成器及离线界面资源 |
-| [`tests/`](tests/) | 结构、兼容和浏览器回归 |
+| [`SKILL.md`](SKILL.md)、[`references/`](references/) | 平实中文渐进披露写作规范、字段 schema 与图解指导 |
+| [`examples/`](examples/) | 虚构技术样例 JSON、可下载交互 HTML 与示例包 |
+| [`scripts/`](scripts/) | 生成器入口（`build_report.py`）、现代组件校验/渲染（`report_modern.py`）与三态图引擎 |
+| [`assets/`](assets/) | 离线样式与脚本，含 `modern.css` / `modern.js`、双主题 `diagrams.css` 及兼容资源 |
+| [`tests/`](tests/) | 单元测试（`unittest`）与无头 Chromium 多视口／交互回归 |
 
 ```text
 python -m unittest discover -s tests -v
 python scripts/build_report.py --self-test
 ```
 
-浏览器回归需安装 `requirements-dev.txt` 中的依赖，并准备 Chrome 或 Playwright Chromium。运行 `python tests/focus_browser_checks.py --output <输出目录>` 检查默认阅读模式，运行 `python tests/browser_checks.py` 检查连续阅读。通过这些测试说明报告生成和交互正常，不证明每个 Agent 对材料的理解相同。
+浏览器自动化回归需先安装 `requirements-dev.txt` 并具备 Chrome 或 Playwright Chromium：
 
-问题排查见[支持](SUPPORT.md)，修改建议见[贡献](CONTRIBUTING.md)，漏洞按[安全说明](SECURITY.md)报告。本项目以 [Apache License 2.0](LICENSE) 发布。
+```text
+python tests/modern_browser_checks.py --output <输出目录>
+python tests/focus_browser_checks.py --output <输出目录>
+python tests/browser_checks.py --output <输出目录>
+```
+
+问题排查见 [支持](SUPPORT.md)，贡献流程见 [贡献](CONTRIBUTING.md)，安全漏洞见 [安全说明](SECURITY.md)。本项目遵循 [Apache License 2.0](LICENSE)。

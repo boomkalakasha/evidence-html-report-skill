@@ -25,3 +25,4 @@ jobs:
         run: |
           "$RUNNER_TEMP/report-tests/bin/python" tests/browser_checks.py
           "$RUNNER_TEMP/report-tests/bin/python" tests/focus_browser_checks.py --output "$RUNNER_TEMP/focus-checks"
+          "$RUNNER_TEMP/report-tests/bin/python" tests/modern_browser_checks.py --output "$RUNNER_TEMP/modern-checks"

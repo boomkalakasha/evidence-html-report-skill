@@ -1,6 +1,6 @@
 interface:
-  display_name: "易读的证据型 HTML 报告"
-  short_description: "模块摘要与状态清单先行，小图说明变化，来源精简并可追溯"
-  default_prompt: "使用 $evidence-html-report 整理中文离线 HTML：核心按模块一句话摘要和必要状态清单组织，短目录切换主区，小业务单元图解变化，来源只列入口，完整资料归附录。"
+  display_name: "现代证据型 HTML 报告"
+  short_description: "KPI与横排多Tab先看重点，演进矩阵与悬停抽屉渐进披露，支持暗亮双主题与可追溯依据"
+  default_prompt: "使用 $evidence-html-report 生成高对比、易扫读的中文离线单文件 HTML：顶部保留决策 KPI 与暗/亮主题切换，横排多 Tab 切换主题，分阶段方案优先同源演进矩阵＋悬停气泡＋右侧详情抽屉，用平实中文先讲结论与边界并附上可核对依据。"
 policy:
   allow_implicit_invocation: true

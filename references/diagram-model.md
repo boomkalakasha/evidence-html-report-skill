@@ -33,11 +33,12 @@
 
 - `diagrams[]`：唯一 `id`、非空 `title`、`nodes[]`；可选 `kind: architecture | flow | tree`、`direction: LR | TB`、`edges[]`、`groups[]`、`note`、`evidence[]`、`outcomes`。
 - `outcomes: {"before":"output","after":"output"}` 可为原生变化图登记一对关键结果节点（两侧也可用不同 ID）。填写时，两项都必须引用在自己视图中存在且可见的节点，例如改前不能指向新增节点。字段不额外渲染，也不要求结果是最后一个节点。结果明确时推荐登记；局部职责图、静态图或没有单一结果时，无需硬填。它不能判断两节点含义是否对应、路径能否到达或资料是否支持。
-- 节点：唯一 `id`、短 `label`，可选 `shape`、`change`、`beforeLabel`、`evidence[]`。不同的改前标签必须标 `modified`；修改没有改标签时仍可用 `modified` 表示职责变化，具体差异写就近说明。
+- 节点：唯一 `id`、短 `label`，可选 `shape`、`change`、`beforeLabel`、`evidence[]`、`detailId`、`target`。不同的改前标签必须标 `modified`；修改没有改标签时仍可用 `modified` 表示职责变化，具体差异写就近说明。填 `detailId`（引用全局 `details[]`）后，SVG 节点会启用 `.is-interactive`、`role="button"` 与 `tabindex="0"`，支持悬停／聚焦预览气泡和点击打开右侧详情抽屉；填 `target` 时支持一键跳转关联页签或章节。
 - 形状：`process`（默认，处理／组件）、`decision`（判断）、`terminator`（起止）、`store`（存储）、`data`（输入输出）。按语义选择，不为装饰凑图形。
 - 变化：`unchanged`（默认，保留）、`added`（新增）、`removed`（移除）、`modified`（修改）。节点和边均可标；新增／移除节点的相关边也应如实标记。
 - 边：有效 `from`、`to` 和解释机制的短 `label`；可选 `change`、`style: solid | dashed`、`evidence[]`。虚实线只辅助区分关系，具体含义仍由边标签说明，不能从线型推断已经实施。
 - 分组：唯一 `id`、`label`、不重复的 `nodes[]`。只支持一层、每节点一个归属；分组背景不能误包其他节点。
+- 暗亮双主题：图解使用 CSS 变量（`--diagram-ink`、`--diagram-muted`、`--diagram-node-bg`、`--diagram-node-stroke`、`--diagram-group-bg`、`--diagram-added`、`--diagram-modified`、`--diagram-removed` 等）随页面 `html[data-theme]`（`dark` / `light` / `auto`）自动切换对比度，A4 打印统一强制为白底黑字高亮色标；交付前需分别在暗色和亮色下目检节点文字、连线标签和箭头可见性。
 
 ## 改前、变更、改后如何对齐
 

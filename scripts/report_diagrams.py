@@ -96,6 +96,9 @@ def validate_diagrams(data):
                 if cell in cells:
                     raise ValueError("diagram 显式布局不能让两个节点占同一格")
                 cells.add(cell)
+            for key in ("detailId", "target"):
+                if key in node and node[key] is not None and not _nonempty(node[key]):
+                    raise ValueError(f"diagram 节点 {key} 必须是非空文本")
             evidence_refs(node, "diagram 节点")
         if "outcomes" in diagram:
             outcomes = diagram["outcomes"]
@@ -166,7 +169,7 @@ def diagram_unknown_fields(data):
         path = f"diagrams[{i}]"
         check(diagram, {"id", "title", "kind", "direction", "nodes", "edges", "groups", "note", "evidence", "outcomes"}, path)
         for j, node in enumerate(diagram["nodes"]):
-            check(node, {"id", "label", "shape", "change", "beforeLabel", "evidence", "column", "row"}, f"{path}.nodes[{j}]")
+            check(node, {"id", "label", "shape", "change", "beforeLabel", "evidence", "column", "row", "detailId", "target"}, f"{path}.nodes[{j}]")
         for j, edge in enumerate(diagram.get("edges", [])):
             check(edge, {"from", "to", "label", "change", "style", "evidence"}, f"{path}.edges[{j}]")
         for j, group in enumerate(diagram.get("groups", [])):
@@ -290,7 +293,7 @@ def _svg_scene(r, diagram, state, prefix, layout, scene_title=None):
         description += "。关系：" + "；".join(labels[edge["from"]] + " → " + labels[edge["to"]] + "（" + edge["label"] + "）" for edge in descriptions)
     result = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="{title_id}" aria-describedby="{description_id}" style="--diagram-width:{width}px"><title id="{title_id}">{_esc(diagram["title"])} · {_esc(scene_title or STATES[state])}</title><desc id="{description_id}">{_esc(description)}</desc><defs>']
     for change, color in COLORS.items():
-        result.append(f'<marker id="{markers[change]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="{color}"/></marker>')
+        result.append(f'<marker id="{markers[change]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="diagram-marker state-{change}" d="M0 0L8 4L0 8Z" fill="{color}"/></marker>')
     result.append("</defs>")
     for group in diagram.get("groups", []):
         if not node_ids.intersection(group["nodes"]):
@@ -360,7 +363,17 @@ def _svg_scene(r, diagram, state, prefix, layout, scene_title=None):
         lines = _wrap(label, 14 if shape == "decision" else 18)
         change_note = node.get('beforeLabel', label) + ' → ' + node['label'] if change == 'modified' else label
         state_note = '；'+CHANGES[change] if comparison else ''
-        result.append(f'<g class="change-diagram-node state-{appearance}" data-node-id="{_esc(node["id"])}" data-change="{change}" data-shape="{shape}"><title>{_esc(change_note)}；{SHAPES[shape]}{state_note}</title>')
+        interactive = ""
+        node_cls = f"change-diagram-node state-{appearance}"
+        if node.get("detailId") or node.get("target"):
+            node_cls += " is-interactive"
+            parts = ['role="button"', 'tabindex="0"', f'aria-label="{_esc(label)}（悬停预览，点击查看详情）"']
+            if node.get("detailId"):
+                parts.append(f'data-detail="{_esc(node["detailId"])}"')
+            if node.get("target"):
+                parts.append(f'data-jump="{_esc(node["target"])}"')
+            interactive = " " + " ".join(parts)
+        result.append(f'<g class="{node_cls}" data-node-id="{_esc(node["id"])}" data-change="{change}" data-shape="{shape}"{interactive}><title>{_esc(change_note)}；{SHAPES[shape]}{state_note}</title>')
         result.append(_shape(shape, x, y, NODE_WIDTH, node_height))
         first_y = y + node_height/2 - (len(lines)-1)*7.5 + 4.5
         result.append(f'<text x="{x+NODE_WIDTH/2}" y="{first_y}" text-anchor="middle">')

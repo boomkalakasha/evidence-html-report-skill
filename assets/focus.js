@@ -36,7 +36,7 @@
   addEventListener('resize', hideCitation);
   addEventListener('scroll', hideCitation, true);
   document.addEventListener('click', event => { if (event.target.closest?.('.evidence-ref')) hideCitation(); });
-  if (model.readingMode === 'continuous') return;
+  if ((model.readingMode || 'tabs') !== 'focus') return;
 
   function positionHeadingNote(note) {
     const button = note.querySelector('.heading-help'), tip = note.querySelector('.heading-tooltip');

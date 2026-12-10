@@ -1,0 +1,995 @@
+{
+  "title": "开放网关平台 v3 分阶段演进评估与交付方案",
+  "generatedAt": "2026-12-10（虚构样例）",
+  "reportType": "brief",
+  "theme": "dark",
+  "badge": {
+    "label": "多 Tab 渐进披露样例",
+    "tone": "primary"
+  },
+  "subtitle": "三阶段同源能力矩阵、关键改造边界与待验收清单（全篇均为虚构技术方案）",
+  "audience": "平台架构组、网关研发团队",
+  "scope": [
+    "虚构方案样例：仅展示结构化演进表达，不代表真实系统已上线或已压测"
+  ],
+  "metrics": [
+    {
+      "label": "推荐方案",
+      "value": "同底座三期演进",
+      "note": "保留现有入口，不强制全量停服替换",
+      "tone": "primary",
+      "detailId": "kpi-arch",
+      "target": "overview"
+    },
+    {
+      "label": "首期占稳（Stage 1）",
+      "value": "4 项核心能力",
+      "note": "先打通鉴权、限流、热路由与基础审计",
+      "tone": "ok",
+      "detailId": "kpi-s1",
+      "target": "matrix"
+    },
+    {
+      "label": "重点增效（Stage 2）",
+      "value": "灰度切流＋多租户",
+      "note": "完成回放与联调后再逐步放开",
+      "tone": "warn",
+      "detailId": "kpi-s2",
+      "target": "changes"
+    },
+    {
+      "label": "关键验收边界",
+      "value": "压测待执行",
+      "note": "静态评审与单测均不替代流量证明",
+      "tone": "danger",
+      "detailId": "kpi-gate",
+      "target": "verify"
+    }
+  ],
+  "verdict": {
+    "label": "沿用统一网关底座，按三阶段渐进交付，不一次性重写下游服务",
+    "summary": "首期先统一网关鉴权与路由规则，保留原有接入入口并建立稳定配置契约。[[E1]]",
+    "impact": "业务接入方无需在首期修改协议，后续灰度放量与多租户隔离可直接原地开启。",
+    "next": "网关组先完成 Stage 1 鉴权与限流链路回放校验，再启动 Stage 2 灰度联动。",
+    "blocker": "当前仅有设计评审与局部单元测试记录；高并发吞吐与故障注入均属待验收。[[E2]]",
+    "diagramId": "gateway-evolution",
+    "topics": [
+      "matrix",
+      "changes",
+      "verify"
+    ],
+    "progress": [
+      {
+        "title": "既有路由兼容检查",
+        "status": "历史通过",
+        "summary": "历史模拟测试通过，未覆盖新策略插件链。",
+        "evidence": [
+          "E1"
+        ]
+      },
+      {
+        "title": "Stage 1 底座改造",
+        "status": "待实施",
+        "summary": "职责边界已确认，等待联调排期。",
+        "evidence": [
+          "E1"
+        ]
+      },
+      {
+        "title": "高并发灰度切换压测",
+        "status": "待验收",
+        "summary": "尚无真实压力与故障恢复记录。",
+        "evidence": [
+          "E2"
+        ]
+      }
+    ]
+  },
+  "findings": [],
+  "evidence": [
+    {
+      "id": "E1",
+      "level": "SOURCE_BUILD",
+      "label": "虚构架构评审纪要（第 1–4 节）",
+      "source": "虚构评审纪要：网关三阶段切分与同源配置设计",
+      "summary": "确认网关作为统一入口承担鉴权、限流与配置下发，下游协议保持兼容。",
+      "locator": "评审纪要第 3 节 · 接口契约表",
+      "date": "2026-12-08",
+      "scope": "仅覆盖控制面与主网关链路设计",
+      "limitation": "属于设计评审结论，不证明生产代码已合入。",
+      "factKind": "planned"
+    },
+    {
+      "id": "E2",
+      "level": "RUNTIME_UI",
+      "label": "虚构压测与故障演练清单",
+      "source": "虚构测试计划：高并发回放与超时熔断验收项",
+      "summary": "列出 3 类核心流量回放指标与超时隔离通过标准。",
+      "locator": "测试计划第 2 章 · 验收准则",
+      "accessNote": "样例文档不含真实压测日志，交付前需补真实执行凭证。",
+      "limitation": "计划清单本身不是运行结果证明。",
+      "factKind": "unverified"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "gateway-evolution",
+      "title": "统一网关底座改前与改后结构对照",
+      "kind": "architecture",
+      "direction": "LR",
+      "note": "虚构对比：改前保留旧路由与独立鉴权脚本；改后收口到统一网关与配置库（待实施）。悬停节点看说明，点击可跳转关联页签或打开抽屉。",
+      "outcomes": {
+        "before": "route",
+        "after": "quota"
+      },
+      "nodes": [
+        {
+          "id": "client",
+          "label": "业务接入端",
+          "shape": "terminator",
+          "column": 0,
+          "row": 0,
+          "detailId": "node-client",
+          "target": "matrix"
+        },
+        {
+          "id": "route",
+          "label": "统一网关路由",
+          "beforeLabel": "旧路由入口",
+          "shape": "process",
+          "change": "modified",
+          "column": 1,
+          "row": 0,
+          "detailId": "node-route",
+          "target": "changes"
+        },
+        {
+          "id": "legacy",
+          "label": "旧独立鉴权脚本",
+          "shape": "process",
+          "change": "removed",
+          "column": 1,
+          "row": 1
+        },
+        {
+          "id": "auth",
+          "label": "统一鉴权插件",
+          "shape": "process",
+          "change": "added",
+          "column": 2,
+          "row": 0,
+          "detailId": "cap-auth"
+        },
+        {
+          "id": "quota",
+          "label": "分级限流控制",
+          "shape": "process",
+          "change": "added",
+          "column": 3,
+          "row": 0,
+          "detailId": "cap-rate"
+        },
+        {
+          "id": "store",
+          "label": "策略配置库",
+          "shape": "store",
+          "column": 2,
+          "row": 1,
+          "detailId": "node-store"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "route",
+          "label": "转发请求"
+        },
+        {
+          "from": "route",
+          "to": "legacy",
+          "label": "旧校验链路",
+          "change": "removed"
+        },
+        {
+          "from": "route",
+          "to": "auth",
+          "label": "执行鉴权",
+          "change": "added"
+        },
+        {
+          "from": "auth",
+          "to": "quota",
+          "label": "按租户配额放行",
+          "change": "added"
+        },
+        {
+          "from": "store",
+          "to": "auth",
+          "label": "热加载规则",
+          "change": "added",
+          "style": "dashed"
+        }
+      ],
+      "groups": [
+        {
+          "id": "gateway-proc",
+          "label": "主网关运行进程",
+          "nodes": [
+            "route",
+            "auth",
+            "quota"
+          ]
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "canary-flow",
+      "title": "Stage 2 灰度切流与审计链（CANARY 说明流）",
+      "kind": "flow",
+      "direction": "LR",
+      "note": "说明灰度流量如何先走少量验证池并同步写入审计留痕；当前尚未压测验收。",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "请求入站",
+          "shape": "data",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "rule",
+          "label": "命中灰度规则？",
+          "shape": "decision",
+          "column": 1,
+          "row": 0
+        },
+        {
+          "id": "canary",
+          "label": "新版本验证池",
+          "shape": "process",
+          "column": 2,
+          "row": 0,
+          "detailId": "cap-canary"
+        },
+        {
+          "id": "stable",
+          "label": "稳定版本池",
+          "shape": "process",
+          "column": 2,
+          "row": 1
+        },
+        {
+          "id": "audit",
+          "label": "请求审计留痕",
+          "shape": "store",
+          "column": 3,
+          "row": 0,
+          "detailId": "cap-audit"
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "rule",
+          "label": "解析标识"
+        },
+        {
+          "from": "rule",
+          "to": "canary",
+          "label": "是：按比例切入"
+        },
+        {
+          "from": "rule",
+          "to": "stable",
+          "label": "否：保持稳定",
+          "style": "dashed"
+        },
+        {
+          "from": "canary",
+          "to": "audit",
+          "label": "记录追踪号"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "matrix",
+      "title": "演进矩阵",
+      "subtitle": "同一组能力在三个阶段处于新增、升级、沿用还是预留？",
+      "badge": {
+        "label": "三列同源排布",
+        "tone": "ok"
+      },
+      "summary": "三列保留完全一致的能力位置，只靠色彩和边界区分演进状态；悬停看重点，点击右侧抽屉看完整边界。[[E1]]",
+      "kind": "matrix",
+      "columns": [
+        {
+          "id": "s1",
+          "title": "Stage 1 · 底座占稳",
+          "badge": "首期核心"
+        },
+        {
+          "id": "s2",
+          "title": "Stage 2 · 灰度增效",
+          "badge": "联动升级"
+        },
+        {
+          "id": "s3",
+          "title": "Stage 3 · 全域自治",
+          "badge": "远期预留"
+        }
+      ],
+      "groups": [
+        {
+          "title": "1. 接入与安全边界",
+          "note": "4 项核心管控能力",
+          "items": [
+            {
+              "label": "GW-01 统一身份鉴权",
+              "detailId": "cap-auth",
+              "states": {
+                "s1": "new",
+                "s2": "upgrade",
+                "s3": "carried"
+              },
+              "labels": {
+                "s2": "GW-01 统一身份鉴权（多密钥轮转）"
+              },
+              "details": {
+                "s2": "cap-auth-s2"
+              }
+            },
+            {
+              "label": "GW-02 分级限流与配额",
+              "detailId": "cap-rate",
+              "states": {
+                "s1": "new",
+                "s2": "carried",
+                "s3": "carried"
+              }
+            },
+            {
+              "label": "GW-03 租户标签隔离",
+              "detailId": "cap-tenant",
+              "states": {
+                "s1": "planned",
+                "s2": "new",
+                "s3": "upgrade"
+              }
+            },
+            {
+              "label": "GW-04 全链路异常熔断",
+              "detailId": "cap-breaker",
+              "states": {
+                "s1": "planned",
+                "s2": "planned",
+                "s3": "new"
+              }
+            }
+          ]
+        },
+        {
+          "title": "2. 流量调度与观测",
+          "note": "4 项运行治理能力",
+          "items": [
+            {
+              "label": "GW-05 路由规则热加载",
+              "detailId": "cap-route",
+              "states": {
+                "s1": "new",
+                "s2": "carried",
+                "s3": "carried"
+              }
+            },
+            {
+              "label": "GW-06 按比例灰度切流",
+              "detailId": "cap-canary",
+              "states": {
+                "s1": "planned",
+                "s2": "new",
+                "s3": "carried"
+              }
+            },
+            {
+              "label": "GW-07 请求审计与追溯",
+              "detailId": "cap-audit",
+              "states": {
+                "s1": "new",
+                "s2": "upgrade",
+                "s3": "carried"
+              }
+            },
+            {
+              "label": "GW-08 跨集群智能兜底",
+              "detailId": "cap-failover",
+              "states": {
+                "s1": "planned",
+                "s2": "planned",
+                "s3": "new"
+              }
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "title": "分期切分原则",
+        "tone": "info",
+        "body": "首期只上线直接影响接入安全的 4 项能力；租户隔离与跨集群兜底在结构上预留槽位，避免初期引入过多状态变量。"
+      }
+    },
+    {
+      "id": "changes",
+      "title": "关键改造",
+      "subtitle": "三个阶段分别交付什么、为什么不一步到位？",
+      "badge": {
+        "label": "阶段拆解",
+        "tone": "primary"
+      },
+      "filters": [
+        {
+          "id": "s1",
+          "label": "Stage 1"
+        },
+        {
+          "id": "s2",
+          "label": "Stage 2"
+        },
+        {
+          "id": "s3",
+          "label": "Stage 3"
+        }
+      ],
+      "summary": "按阶段筛选核心改造卡片，悬停或点击胶囊直接查看刻意留白与联调条件。[[E1]]",
+      "blocks": [
+        {
+          "kind": "cards",
+          "columns": 3,
+          "items": [
+            {
+              "title": "Stage 1 · 底座占稳",
+              "tone": "ok",
+              "badge": {
+                "label": "首期优先",
+                "tone": "ok"
+              },
+              "filterTag": "s1",
+              "body": "聚焦入口兼容、统一鉴权和限流基线，不改动下游业务协议。",
+              "bullets": [
+                "保留原有路由前缀，替换旧鉴权脚本。",
+                "支持配置热加载，避免修改规则重启进程。"
+              ],
+              "pills": [
+                {
+                  "label": "GW-01 鉴权边界",
+                  "state": "new",
+                  "detailId": "cap-auth"
+                },
+                {
+                  "label": "GW-05 路由热加载",
+                  "state": "new",
+                  "detailId": "cap-route"
+                }
+              ]
+            },
+            {
+              "title": "Stage 2 · 灰度增效",
+              "tone": "warn",
+              "badge": {
+                "label": "联动升级",
+                "tone": "warn"
+              },
+              "filterTag": "s2",
+              "body": "补齐 CANARY 切流、多密钥轮转与租户标签隔离，支持按比例放量。",
+              "bullets": [
+                "通过请求头或租户标签导入验证池。",
+                "审计链同步记录命中规则与耗时。"
+              ],
+              "pills": [
+                {
+                  "label": "GW-06 灰度切流",
+                  "state": "upgrade",
+                  "detailId": "cap-canary"
+                },
+                {
+                  "label": "GW-03 租户隔离",
+                  "state": "new",
+                  "detailId": "cap-tenant"
+                }
+              ]
+            },
+            {
+              "title": "Stage 3 · 全域自治",
+              "tone": "muted",
+              "badge": {
+                "label": "远期预留",
+                "tone": "muted"
+              },
+              "filterTag": "s3",
+              "body": "基于前两期积累的观测数据，补齐跨集群自动兜底与异常熔断。",
+              "bullets": [
+                "仅在前两期稳定运行后再开放接入。",
+                "避免在指标基线不清前自动切换主备集群。"
+              ],
+              "pills": [
+                {
+                  "label": "GW-04 异常熔断",
+                  "state": "planned",
+                  "detailId": "cap-breaker"
+                },
+                {
+                  "label": "GW-08 跨集群兜底",
+                  "state": "planned",
+                  "detailId": "cap-failover"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "diagram",
+          "title": "灰度切流路径与审计位置",
+          "diagramId": "canary-flow"
+        },
+        {
+          "kind": "callout",
+          "tone": "warn",
+          "copyable": true,
+          "copyLabel": "复制校验命令",
+          "title": "本地回放校验命令（虚构示例）",
+          "body": "`python scripts/replay_check.py --stage stage1 --dry-run`"
+        }
+      ],
+      "folds": [
+        {
+          "title": "查看现有原始拓扑示意图",
+          "summary": "原始结构图用于图片预览与无障碍交互参考，不作为当前运行证明。",
+          "kind": "figure",
+          "figure": {
+            "src": "assets/architecture.svg",
+            "alt": "虚构网关原始拓扑示意",
+            "caption": "点击可放大预览；仅展示结构示意。",
+            "evidence": [
+              "E1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "边界与验收",
+      "subtitle": "哪些已确认、哪些仍待执行，分别由谁负责验收？",
+      "badge": {
+        "label": "待验收项",
+        "tone": "warn"
+      },
+      "summary": "所有上线结论必须有独立流量回放与故障演练记录支撑；设计评审和局部测试不能替代生产核验。[[E2]]",
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": [
+            "验收维度",
+            "当前状态",
+            "通过标准"
+          ],
+          "rows": [
+            [
+              "鉴权与白名单拦截",
+              "待实施",
+              "无效令牌稳定拒绝，合法请求不增加显著延迟。[[E1]]"
+            ],
+            [
+              "CANARY 灰度切流占比",
+              "待验收",
+              "按 5% 规则分流偏差不超过 1%，关闭开关后立即回退。[[E2]]"
+            ],
+            [
+              "高并发故障注入",
+              "待验收",
+              "下游超时时触发限流降级，不拖垮主进程其余路由。[[E2]]"
+            ]
+          ]
+        },
+        {
+          "kind": "cards",
+          "columns": 2,
+          "items": [
+            {
+              "title": "平台研发组",
+              "tone": "primary",
+              "owner": "网关核心组",
+              "body": "负责统一鉴权插件、配置热加载及 Stage 1 兼容回归。",
+              "acceptance": "提交契约说明与回放比对日志。",
+              "pills": [
+                {
+                  "label": "核对配置契约",
+                  "state": "core",
+                  "detailId": "node-store"
+                }
+              ]
+            },
+            {
+              "title": "运维与测试组",
+              "tone": "warn",
+              "owner": "稳定性保障组",
+              "body": "负责构造压测基线流量，独立执行超时与熔断演练。",
+              "acceptance": "产出压测 P99 与故障恢复实测报告。",
+              "pills": [
+                {
+                  "label": "确认压测门槛",
+                  "state": "danger",
+                  "detailId": "kpi-gate"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "id": "kpi-arch",
+      "title": "同底座三期演进路线",
+      "tag": "总体判断",
+      "tone": "primary",
+      "summary": "首期保持现有接入路径不变，在同一进程内部逐步启用插件与策略。",
+      "rows": [
+        {
+          "label": "核心收益",
+          "value": "业务团队无需同步改端，降低首期联调阻塞风险。",
+          "tone": "ok"
+        },
+        {
+          "label": "主要限制",
+          "value": "需要维护两版策略映射表，直到旧鉴权脚本完全下线。",
+          "tone": "warn"
+        },
+        {
+          "label": "下一步",
+          "value": "冻结 Stage 1 配置结构并安排首次流量回放。",
+          "tone": "primary"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "target": "overview"
+    },
+    {
+      "id": "kpi-s1",
+      "title": "Stage 1 · 4 项首期核心能力",
+      "tag": "首期范围",
+      "tone": "ok",
+      "summary": "先解决鉴权统一、分级限流、热加载与基础审计四项高频刚需。",
+      "rows": [
+        {
+          "label": "包含能力",
+          "value": "GW-01 鉴权、GW-02 限流、GW-05 路由热加载、GW-07 基础审计。",
+          "tone": "ok"
+        },
+        {
+          "label": "刻意延后",
+          "value": "多租户隔离、CANARY 按比例切流、跨集群自动切换均不进首期。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "target": "matrix"
+    },
+    {
+      "id": "kpi-s2",
+      "title": "Stage 2 · 灰度切流与多租户",
+      "tag": "二期目标",
+      "tone": "warn",
+      "summary": "在首期底座稳定运行后，解锁多租户标签与渐进灰度能力。",
+      "rows": [
+        {
+          "label": "前置条件",
+          "value": "Stage 1 连续两周无配置回滚事故，且基础审计字段齐备。",
+          "tone": "warn"
+        },
+        {
+          "label": "关键价值",
+          "value": "新版本可按小流量先行验证，出错时秒级切回稳定池。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "target": "changes"
+    },
+    {
+      "id": "kpi-gate",
+      "title": "高并发压测与故障演练边界",
+      "tag": "待验收红线",
+      "tone": "danger",
+      "summary": "目前只有设计评审与局部单元测试，压测与故障注入尚未执行。",
+      "rows": [
+        {
+          "label": "缺失证据",
+          "value": "缺少峰值吞吐、P99 延迟对比及下游超时熔断实测数据。",
+          "tone": "danger"
+        },
+        {
+          "label": "放行门槛",
+          "value": "稳定性组补齐回放压测与断链演练记录后才可进入灰度。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E2"
+      ],
+      "target": "verify"
+    },
+    {
+      "id": "node-client",
+      "title": "业务接入端兼容边界",
+      "tag": "入口不变",
+      "tone": "primary",
+      "summary": "保留既有调用地址和请求格式，鉴权由网关边缘统一校验。",
+      "rows": [
+        {
+          "label": "改造成本",
+          "value": "接入端零代码修改，仅核对签名头字段。"
+        }
+      ],
+      "target": "matrix"
+    },
+    {
+      "id": "node-route",
+      "title": "统一网关路由改造说明",
+      "tag": "结构变更",
+      "tone": "warn",
+      "summary": "替代旧分散路由与独立鉴权脚本，统一接入配置中心下发的规则。",
+      "rows": [
+        {
+          "label": "改前问题",
+          "value": "鉴权逻辑散落在旧脚本中，规则更新需重启节点。",
+          "tone": "danger"
+        },
+        {
+          "label": "改后变化",
+          "value": "主进程内执行插件链，支持热加载生效。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ],
+      "target": "changes"
+    },
+    {
+      "id": "node-store",
+      "title": "策略配置库契约",
+      "tag": "同源配置",
+      "tone": "primary",
+      "summary": "Stage 1 即定义带租户与灰度槽位的配置模型，后续阶段免迁移。",
+      "rows": [
+        {
+          "label": "设计要点",
+          "value": "预留 `tenant_id` 与 `canary_weight` 可选字段。"
+        },
+        {
+          "label": "限制",
+          "value": "Stage 1 阶段禁止配置非零灰度权重。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-auth",
+      "title": "GW-01 统一身份鉴权（Stage 1）",
+      "tag": "Stage 1 新增",
+      "tone": "ok",
+      "summary": "收口分散鉴权脚本，在网关入口统一校验签名与令牌有效期。",
+      "rows": [
+        {
+          "label": "解决痛点",
+          "value": "消除旧脚本与主网关规则不一致造成的漏校验风险。",
+          "tone": "danger"
+        },
+        {
+          "label": "首期边界",
+          "value": "先支持单活跃密钥校验，平滑双密钥轮转留待 Stage 2。",
+          "tone": "warn"
+        },
+        {
+          "label": "验收重点",
+          "value": "过期令牌、伪造签名和缺失头字段均应稳定拦截。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-auth-s2",
+      "title": "GW-01 统一身份鉴权（Stage 2 多密钥轮转）",
+      "tag": "Stage 2 升级",
+      "tone": "warn",
+      "summary": "在首期鉴权底座上增加双密钥平滑过渡窗口，免停机换钥。",
+      "rows": [
+        {
+          "label": "联动升级",
+          "value": "读取同一配置库字段，仅开启新旧密钥并行期配置。",
+          "tone": "warn"
+        },
+        {
+          "label": "触发条件",
+          "value": "接入方开启季度自动轮转策略时启用。",
+          "tone": "primary"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-rate",
+      "title": "GW-02 分级限流与配额",
+      "tag": "Stage 1 新增",
+      "tone": "ok",
+      "summary": "按接口等级和来源应用配置令牌桶限流，防止突发流量打垮下游。",
+      "rows": [
+        {
+          "label": "核心规则",
+          "value": "超限请求返回标准 429 与重试提示，不阻塞核心通道。",
+          "tone": "ok"
+        },
+        {
+          "label": "待核验项",
+          "value": "分布式计数延迟需在 Stage 1 压测中实测确认。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E2"
+      ]
+    },
+    {
+      "id": "cap-tenant",
+      "title": "GW-03 租户标签隔离",
+      "tag": "Stage 2 新增",
+      "tone": "warn",
+      "summary": "按租户标签隔离限流配额与审计视图，避免单租户突发流量波及全网。",
+      "rows": [
+        {
+          "label": "首期留白",
+          "value": "Stage 1 仅在配置库预留字段，暂不按租户分桶计数。",
+          "tone": "muted"
+        },
+        {
+          "label": "二期落地",
+          "value": "Stage 2 按租户标签拆分独立配额池和看板筛选。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-breaker",
+      "title": "GW-04 全链路异常熔断",
+      "tag": "Stage 3 预留",
+      "tone": "muted",
+      "summary": "统计下游错误率与慢请求比例，在异常持续时自动开闸降级。",
+      "rows": [
+        {
+          "label": "为什么后置",
+          "value": "熔断阈值高度依赖真实基线延迟，首期盲设容易误杀正常流量。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E2"
+      ]
+    },
+    {
+      "id": "cap-route",
+      "title": "GW-05 路由规则热加载",
+      "tag": "Stage 1 新增",
+      "tone": "ok",
+      "summary": "配置变更通过版本号校验后原地切换路由表，进程无需重启。",
+      "rows": [
+        {
+          "label": "保护机制",
+          "value": "新配置语法校验失败时保留上一可用快照并告警。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-canary",
+      "title": "GW-06 按比例灰度切流",
+      "tag": "Stage 2 新增",
+      "tone": "warn",
+      "summary": "按请求头或权重将小比例流量切入新版本池，支持秒级回切。",
+      "rows": [
+        {
+          "label": "边界条件",
+          "value": "仅用于无状态或已支持幂等的接口；写链路需额外核对重复请求。",
+          "tone": "danger"
+        },
+        {
+          "label": "验收标准",
+          "value": "5% 灰度规则实测误差不超过 1%，一键关闭即恢复 100% 稳定池。",
+          "tone": "ok"
+        }
+      ],
+      "evidence": [
+        "E2"
+      ]
+    },
+    {
+      "id": "cap-audit",
+      "title": "GW-07 请求审计与追溯",
+      "tag": "Stage 1 新增 → Stage 2 升级",
+      "tone": "ok",
+      "summary": "记录请求编号、命中路由和鉴权状态，支撑故障回溯与灰度对比。",
+      "rows": [
+        {
+          "label": "Stage 1 口径",
+          "value": "输出脱敏摘要日志，不记录请求体明文与敏感凭据。",
+          "tone": "ok"
+        },
+        {
+          "label": "Stage 2 升级",
+          "value": "补充灰度命中标签与版本对照维度。",
+          "tone": "warn"
+        }
+      ],
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "cap-failover",
+      "title": "GW-08 跨集群智能兜底",
+      "tag": "Stage 3 预留",
+      "tone": "muted",
+      "summary": "单可用区健康检查连续失败时自动将只读流量切换至备用集群。",
+      "rows": [
+        {
+          "label": "预留说明",
+          "value": "需先完成同城双活数据库与心跳检测联调后再纳入范围。",
+          "tone": "muted"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "CANARY",
+      "full": "渐进灰度切流",
+      "explanation": "先把少量指定流量导入新版本池，核对延迟和错误率无异常后再放大比例。",
+      "original": "CANARY：按百分比与请求头匹配将部分流量转发至新版本池。",
+      "source": "虚构架构评审纪要第 3 条",
+      "scopeNote": "本样例中特指网关边缘流量切分，不表示全量自动发布。",
+      "evidence": [
+        "E1"
+      ]
+    }
+  ],
+  "requiredTerms": [
+    "CANARY"
+  ]
+}
